@@ -9,8 +9,21 @@
 
 .ds-c-dialog__header {
   padding-block-end: $spacer-2;
+  flex-direction: column-reverse;
 }
 
 .ds-c-dialog__actions {
   margin-block-start: $spacer-4;
+}
+
+.ds-c-close-button {
+  align-self: flex-end;
+  margin-block: 0;
+  padding: 0;
+  margin-block-end: 1rem;
+
+  .ds-c-icon {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
 }
