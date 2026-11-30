@@ -14,7 +14,7 @@
   border-radius: var(--badge__border-radius);
   color: var(--badge__font-color);
   display: inline-block;
-  font-size: var(--font-size-sm);
+  font-size: var(--badge__font-size--default, var(--font-size-sm));
   line-height: var(--font-line-height-heading);
   margin-inline-end: $spacer-half;
   padding: $spacer-half $spacer-1;

@@ -603,6 +603,9 @@
       "font-color--warn": {
         "$value": "{theme.color.base}"
       },
+      "font-size--default": {
+        "$value": "{theme.font.size.base}"
+      },
       "background-color": {
         "$value": "{theme.color.gray-dark}"
       },
