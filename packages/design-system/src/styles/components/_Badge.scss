@@ -48,6 +48,7 @@
 .ds-c-badge--info {
   background-color: var(--badge__background-color--info);
   color: var(--badge__font-color--info);
+  border: var(--badge__border-width--info, 0) solid var(--badge__border-color--info, currentColor);
 
   @include badge-high-contrast-mode-remove-color;
 }
