@@ -1,0 +1,16 @@
+@use '../layout' as *;
+
+.ds-c-dialog__window {
+  border-radius: var(--radius-xxl);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 20px 40px 0 rgb(0 0 0 / 8%);
+  font-size: var(--font-size-sm);
+}
+
+.ds-c-dialog__header {
+  padding-block-end: $spacer-2;
+}
+
+.ds-c-dialog__actions {
+  margin-block-start: $spacer-4;
+}
