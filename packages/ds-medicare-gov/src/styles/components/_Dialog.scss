@@ -2,10 +2,8 @@
 
 .ds-c-dialog__window {
   border-radius: var(--radius-xxl);
-  border: 1px solid var(--color-border);
-  box-shadow: 0 20px 40px 0 rgb(0 0 0 / 8%);
+  box-shadow: var(--dialog__box-shadow);
   font-size: var(--font-size-sm);
-  padding: $spacer-3 $spacer-4 $spacer-4 $spacer-4;
 }
 
 .ds-c-dialog__header {
