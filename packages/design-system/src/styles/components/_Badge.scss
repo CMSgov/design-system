@@ -12,6 +12,7 @@
 .ds-c-badge {
   background-color: var(--badge__background-color);
   border-radius: var(--badge__border-radius);
+  border: var(--badge__border-width, 0) solid var(--badge__border-color, currentColor);
   color: var(--badge__font-color);
   display: inline-block;
   font-size: var(--badge__font-size--default, var(--font-size-sm));
@@ -49,7 +50,6 @@
 .ds-c-badge--info {
   background-color: var(--badge__background-color--info);
   color: var(--badge__font-color--info);
-  border: var(--badge__border-width--info, 0) solid var(--badge__border-color--info, currentColor);
 
   @include badge-high-contrast-mode-remove-color;
 }
@@ -57,6 +57,7 @@
 .ds-c-badge--success {
   background-color: var(--badge__background-color--success);
   color: var(--badge__font-color--success);
+  border-width: 0;
 
   @include badge-high-contrast-mode-remove-color;
 }
@@ -64,6 +65,7 @@
 .ds-c-badge--warn {
   background-color: var(--badge__background-color--warn);
   color: var(--badge__font-color--warn);
+  border-width: 0;
 
   @include badge-high-contrast-mode-remove-color;
 }
@@ -71,6 +73,7 @@
 .ds-c-badge--alert {
   background-color: var(--badge__background-color--alert);
   color: var(--badge__font-color--alert);
+  border-width: 0;
 
   @include badge-high-contrast-mode-remove-color;
 }

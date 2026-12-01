@@ -576,6 +576,9 @@
       }
     },
     "badge": {
+      "background-color": {
+        "$value": "{theme.color.secondary-lightest}"
+      },
       "background-color--alert": {
         "$value": "{theme.color.error}"
       },
@@ -589,7 +592,7 @@
         "$value": "{theme.color.warn}"
       },
       "font-color": {
-        "$value": "{theme.color.white}"
+        "$value": "{theme.color.secondary-dark}"
       },
       "font-color--alert": {
         "$value": "{theme.color.white}"
@@ -609,16 +612,13 @@
       "font-weight": {
         "$value": "{theme.font.weight.bold}"
       },
-      "background-color": {
-        "$value": "{theme.color.gray-dark}"
-      },
       "border-radius": {
         "$value": "{radius.pill}"
       },
-      "border-width--info": {
+      "border-width": {
         "$value": "1px"
       },
-      "border-color--info": {
+      "border-color": {
         "$value": "{theme.color.secondary-dark}"
       },
       "padding-inline": {
