@@ -218,10 +218,12 @@
 --badge__font-color--success: var(--color-white);
 --badge__font-color--warn: var(--color-base);
 --badge__font-size--default: var(--font-size-base);
+--badge__font-weight: var(--font-weight-bold);
 --badge__background-color: var(--color-gray-dark);
 --badge__border-radius: var(--radius-pill);
 --badge__border-width--info: 1px;
 --badge__border-color--info: var(--color-secondary-dark);
+--badge__padding-inline: var(--spacer-2);
 --button__background-color: var(--color-white);
 --button__background-color--active: var(--color-primary-light);
 --button__background-color--hover: var(--color-primary-lighter);

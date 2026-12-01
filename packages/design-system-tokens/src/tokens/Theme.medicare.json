@@ -606,6 +606,9 @@
       "font-size--default": {
         "$value": "{theme.font.size.base}"
       },
+      "font-weight": {
+        "$value": "{theme.font.weight.bold}"
+      },
       "background-color": {
         "$value": "{theme.color.gray-dark}"
       },
@@ -617,6 +620,9 @@
       },
       "border-color--info": {
         "$value": "{theme.color.secondary-dark}"
+      },
+      "padding-inline": {
+        "$value": "{spacer.2}"
       }
     },
     "button": {
