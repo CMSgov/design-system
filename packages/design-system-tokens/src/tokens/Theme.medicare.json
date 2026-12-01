@@ -618,9 +618,6 @@
       "border-width": {
         "$value": "1px"
       },
-      "border-color": {
-        "$value": "{theme.color.secondary-dark}"
-      },
       "padding-inline": {
         "$value": "{spacer.2}"
       }
