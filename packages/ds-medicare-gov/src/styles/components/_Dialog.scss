@@ -19,7 +19,7 @@
 
 .ds-c-dialog__close {
   align-self: flex-end;
-  margin-block-end: -0.625rem calc(#{$spacer-1} - 0.625rem);
+  margin-block: -0.625rem calc(#{$spacer-1} - 0.625rem);
 
   .ds-c-icon {
     height: 1.5rem;
