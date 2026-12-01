@@ -20,7 +20,7 @@ import { useLabelProps, UseLabelPropsProps } from '../Label/useLabelProps';
 import { useHint, UseHintProps } from '../Hint/useHint';
 import { useInlineError, UseInlineErrorProps } from '../InlineError/useInlineError';
 
-interface BaseSingleInputDateFieldProps {
+export interface BaseSingleInputDateFieldProps {
   /**
    * The `input` field's `name` attribute
    */
