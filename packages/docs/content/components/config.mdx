@@ -36,7 +36,7 @@ A full list of config options can be found in [the config module source](https:/
 
 ### Error placement
 
-Some brands choose to put their [inline errors](/components/inline-error/) above each form field, and some choose to place them directly below. This can be changed by setting the `errorPlacementDefault` boolean. Note that individual component instances can override this global setting through the `errorPlacement` prop (for React/Preact components) or `error-placement` attribute (for web components).
+Some brands choose to put their [inline errors](/components/inline-error/) above each form field, and some choose to place them directly below. This can be changed by setting the `errorPlacementDefault` option to `'top'` or `'bottom'`. The default is `'top'`, but importing `config` from `@cmsgov/ds-healthcare-gov` or `@cmsgov/ds-medicare-gov` sets it to `'bottom'`. Note that individual component instances can override this global setting through the `errorPlacement` prop (for React/Preact components) or `error-placement` attribute (for web components).
 
 ### Analytics
 
