@@ -1,16 +1,15 @@
 import CustomDayPickerCaption from './CustomDayPickerCaption';
-import { format } from 'date-fns';
-import { DayPicker, DayPickerSingleProps } from 'react-day-picker';
+import { DayPicker, DayPickerSingleProps, defaultDateLib } from 'react-day-picker';
+import type { DateLib } from 'react-day-picker';
 import { ArrowsStackedIcon } from '../Icons';
 import { t, getLocale } from '../i18n';
-import type { Locale } from 'date-fns';
 import { CustomDayPickerDayContent } from './CustomDayPickerDayContent';
 
 /**
- * The default formatter for the Month caption.
+ * Returns the short month name for the month dropdown, in the picker's locale.
  */
-export function formatMonthCaption(month: Date, options?: { locale?: Locale }) {
-  return format(month, 'LLL', options);
+export function formatMonthDropdown(month: Date, dateLib: DateLib = defaultDateLib) {
+  return dateLib.format(month, 'LLL');
 }
 
 type CustomDayPickerProps = Pick<
@@ -43,7 +42,7 @@ export function CustomDayPicker(props: CustomDayPickerProps) {
         IconDropdown: ArrowsStackedIcon,
         DayContent: CustomDayPickerDayContent,
       }}
-      formatters={{ formatMonthCaption }}
+      formatters={{ formatMonthDropdown }}
       {...props}
     />
   );
