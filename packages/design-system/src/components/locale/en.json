@@ -164,7 +164,11 @@
   "singleInputDateField": {
     "close": "Close calendar picker dialog",
     "open": "Open calendar picker dialog",
-    "arrowKeyInstructions": "Arrow keys can navigate dates"
+    "arrowKeyInstructions": "Arrow keys can navigate dates",
+    "labelPrevious": "Go to previous month",
+    "labelNext": "Go to next month",
+    "labelMonthDropdown": "Month: ",
+    "labelYearDropdown": "Year: "
   },
   "skipNav": {
     "default": "Skip to main content"
