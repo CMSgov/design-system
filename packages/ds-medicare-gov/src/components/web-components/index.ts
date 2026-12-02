@@ -11,5 +11,6 @@
  */
 
 import './ds-simple-footer';
+import '../config';
 
 export * from '@cmsgov/design-system/web-components';
