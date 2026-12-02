@@ -307,7 +307,6 @@ const SingleInputDateField = (props: SingleInputDateFieldProps) => {
         <div ref={dayPickerRef} role="dialog" onKeyDown={handleDayPickerKeyDown}>
           <CustomDayPicker
             selected={date}
-            required
             onSelect={handlePickerChange}
             defaultMonth={date ?? defaultMonth}
             {...{

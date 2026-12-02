@@ -35,6 +35,13 @@ describe('CustomDayPicker', function () {
     expect(defaultProps.onSelect.mock.calls[0][0]).toEqual(new Date(2000, 0, 19));
   });
 
+  it('does not deselect the selected day when it is clicked again', async () => {
+    const { container, user } = renderCustomDayPicker({ selected: new Date(2000, 0, 19) });
+    const selectedDayButton = within(getDay(container, '2000-01-19')).getByRole('button');
+    await user.click(selectedDayButton);
+    expect(defaultProps.onSelect.mock.calls[0][0]).toEqual(new Date(2000, 0, 19));
+  });
+
   it('disables the days outside fromDate and toDate without hiding them', () => {
     const { container } = renderCustomDayPicker({
       fromDate: new Date(2000, 0, 10),
