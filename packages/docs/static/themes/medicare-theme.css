@@ -222,7 +222,6 @@
 --badge__font-weight: var(--font-weight-bold);
 --badge__border-radius: var(--radius-pill);
 --badge__border-width: 1px;
---badge__border-color: var(--color-secondary-dark);
 --badge__padding-inline: var(--spacer-2);
 --button__background-color: var(--color-white);
 --button__background-color--active: var(--color-primary-light);
