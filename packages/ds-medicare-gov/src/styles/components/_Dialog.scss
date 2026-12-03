@@ -1,0 +1,25 @@
+@use '../layout' as *;
+
+.ds-c-dialog__window {
+  border-radius: var(--radius-xxl);
+  font-size: var(--font-size-sm);
+}
+
+.ds-c-dialog__header {
+  padding-block-end: $spacer-2;
+  flex-direction: column-reverse;
+}
+
+.ds-c-dialog__actions {
+  margin-block-start: $spacer-4;
+}
+
+.ds-c-dialog__close {
+  align-self: flex-end;
+  margin-block: -0.625rem calc(#{$spacer-1} - 0.625rem);
+
+  .ds-c-icon {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
+}
