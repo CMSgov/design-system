@@ -1322,7 +1322,13 @@
         }
       },
       "padding": {
-        "$value": "{spacer.4}"
+        "$value": "24px 32px 32px 32px"
+      },
+      "border": {
+        "$value": "1px solid var(--color-border)"
+      },
+      "box-shadow": {
+        "$value": "0 20px 40px 0 rgb(0 0 0 / 8%)"
       }
     },
     "drawer": {

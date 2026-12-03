@@ -1223,6 +1223,12 @@
       },
       "padding": {
         "$value": "{spacer.4}"
+      },
+      "border": {
+        "$value": "none"
+      },
+      "box-shadow": {
+        "$value": "2px 2px 4px"
       }
     },
     "drawer": {
