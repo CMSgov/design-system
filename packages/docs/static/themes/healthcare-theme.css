@@ -407,6 +407,8 @@
 --dialog__background-color: var(--color-background);
 --dialog-overlay__background-color: var(--color-transparent-black-alpha50);
 --dialog__padding: var(--spacer-4);
+--dialog__border: none;
+--dialog__box-shadow: 2px 2px 4px;
 --drawer__background-color: var(--color-background);
 --drawer__border-color: var(--color-border);
 --drawer-close__color: var(--color-black);
