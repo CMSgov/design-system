@@ -576,11 +576,14 @@
       }
     },
     "badge": {
+      "background-color": {
+        "$value": "{theme.color.secondary-lightest}"
+      },
       "background-color--alert": {
         "$value": "{theme.color.error}"
       },
       "background-color--info": {
-        "$value": "{theme.color.primary}"
+        "$value": "{theme.color.secondary-lightest}"
       },
       "background-color--success": {
         "$value": "{theme.color.success}"
@@ -589,13 +592,13 @@
         "$value": "{theme.color.warn}"
       },
       "font-color": {
-        "$value": "{theme.color.white}"
+        "$value": "{theme.color.secondary-dark}"
       },
       "font-color--alert": {
         "$value": "{theme.color.white}"
       },
       "font-color--info": {
-        "$value": "{theme.color.white}"
+        "$value": "{theme.color.secondary-dark}"
       },
       "font-color--success": {
         "$value": "{theme.color.white}"
@@ -603,11 +606,20 @@
       "font-color--warn": {
         "$value": "{theme.color.base}"
       },
-      "background-color": {
-        "$value": "{theme.color.gray-dark}"
+      "font-size--default": {
+        "$value": "{theme.font.size.base}"
+      },
+      "font-weight": {
+        "$value": "{theme.font.weight.bold}"
       },
       "border-radius": {
         "$value": "{radius.pill}"
+      },
+      "border-width": {
+        "$value": "1px"
+      },
+      "padding-inline": {
+        "$value": "{spacer.2}"
       }
     },
     "button": {
