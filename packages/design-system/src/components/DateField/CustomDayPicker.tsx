@@ -44,6 +44,12 @@ export function CustomDayPicker(props: CustomDayPickerProps) {
         DayContent: CustomDayPickerDayContent,
       }}
       formatters={{ formatMonthCaption }}
+      labels={{
+        labelPrevious: () => t('singleInputDateField.labelPrevious'),
+        labelNext: () => t('singleInputDateField.labelNext'),
+        labelMonthDropdown: () => t('singleInputDateField.labelMonthDropdown'),
+        labelYearDropdown: () => t('singleInputDateField.labelYearDropdown'),
+      }}
       {...props}
     />
   );
