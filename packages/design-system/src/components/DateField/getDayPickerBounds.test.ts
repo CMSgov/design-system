@@ -85,6 +85,16 @@ describe('getDayPickerBounds', () => {
       const bounds = getDayPickerBounds({ toDate: new Date(2001, 5, 5), toYear: 2002 });
       expect(bounds.endMonth).toEqual(new Date(2002, 11, 31));
     });
+
+    it('falls back to fromDate when fromYear is not an integer', () => {
+      const bounds = getDayPickerBounds({ fromDate: new Date(1999, 5, 5), fromYear: 1998.5 });
+      expect(bounds.startMonth).toEqual(new Date(1999, 5, 5));
+    });
+
+    it('falls back to toDate when toYear is not an integer', () => {
+      const bounds = getDayPickerBounds({ toDate: new Date(2001, 5, 5), toYear: 2002.5 });
+      expect(bounds.endMonth).toEqual(new Date(2001, 5, 5));
+    });
   });
 
   it('combines fromYear and toDate', () => {
