@@ -57,7 +57,7 @@
 .ds-c-badge--success {
   background-color: var(--badge__background-color--success);
   color: var(--badge__font-color--success);
-  border-width: 0;
+  border: var(--badge__border-width, 0) var(--badge__background-color--success);
 
   @include badge-high-contrast-mode-remove-color;
 }
@@ -65,7 +65,7 @@
 .ds-c-badge--warn {
   background-color: var(--badge__background-color--warn);
   color: var(--badge__font-color--warn);
-  border-width: 0;
+  border: var(--badge__border-width, 0) var(--badge__background-color--warn);
 
   @include badge-high-contrast-mode-remove-color;
 }
@@ -73,7 +73,7 @@
 .ds-c-badge--alert {
   background-color: var(--badge__background-color--alert);
   color: var(--badge__font-color--alert);
-  border-width: 0;
+  border: var(--badge__border-width, 0) var(--badge__background-color--alert);
 
   @include badge-high-contrast-mode-remove-color;
 }
