@@ -1,50 +1,49 @@
-import CustomDayPickerCaption from './CustomDayPickerCaption';
-import { format } from 'date-fns';
-import { DayPicker, DayPickerSingleProps } from 'react-day-picker';
-import { ArrowsStackedIcon } from '../Icons';
+import { DayPicker, defaultDateLib } from 'react-day-picker';
+import type { DateLib } from 'react-day-picker';
 import { t, getLocale } from '../i18n';
-import type { Locale } from 'date-fns';
-import { CustomDayPickerDayContent } from './CustomDayPickerDayContent';
+import { getDayPickerBounds } from './getDayPickerBounds';
+import type { DayPickerBoundaryProps } from './getDayPickerBounds';
+import type { BaseSingleInputDateFieldProps } from './SingleInputDateField';
 
 /**
- * The default formatter for the Month caption.
+ * Returns the short month name for the month dropdown, in the picker's locale.
  */
-export function formatMonthCaption(month: Date, options?: { locale?: Locale }) {
-  return format(month, 'LLL', options);
+export function formatMonthDropdown(month: Date, dateLib: DateLib = defaultDateLib) {
+  return dateLib.format(month, 'LLL');
 }
 
-type CustomDayPickerProps = Pick<
-  DayPickerSingleProps,
-  | 'selected'
-  | 'onSelect'
-  | 'required'
-  | 'defaultMonth'
-  | 'fromDate'
-  | 'fromMonth'
-  | 'fromYear'
-  | 'toDate'
-  | 'toMonth'
-  | 'toYear'
->;
+interface CustomDayPickerProps
+  extends DayPickerBoundaryProps,
+    Pick<BaseSingleInputDateFieldProps, 'defaultMonth'> {
+  selected?: Date;
+  onSelect: (date?: Date) => void;
+}
 
-export function CustomDayPicker(props: CustomDayPickerProps) {
+export function CustomDayPicker({
+  selected,
+  onSelect,
+  defaultMonth,
+  ...boundaryProps
+}: CustomDayPickerProps) {
+  const { startMonth, endMonth, disabled } = getDayPickerBounds(boundaryProps);
   return (
     <DayPicker
       locale={getLocale()}
       mode="single"
+      required
+      selected={selected}
+      onSelect={onSelect}
+      defaultMonth={defaultMonth}
+      startMonth={startMonth}
+      endMonth={endMonth}
+      disabled={disabled}
       footer={
         <span className="ds-u-visibility--screen-reader">
           {t('singleInputDateField.arrowKeyInstructions')}
         </span>
       }
       captionLayout="dropdown"
-      components={{
-        Caption: CustomDayPickerCaption,
-        IconDropdown: ArrowsStackedIcon,
-        DayContent: CustomDayPickerDayContent,
-      }}
-      formatters={{ formatMonthCaption }}
-      {...props}
+      formatters={{ formatMonthDropdown }}
     />
   );
 }

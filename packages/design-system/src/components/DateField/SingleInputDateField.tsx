@@ -20,7 +20,7 @@ import { useLabelProps, UseLabelPropsProps } from '../Label/useLabelProps';
 import { useHint, UseHintProps } from '../Hint/useHint';
 import { useInlineError, UseInlineErrorProps } from '../InlineError/useInlineError';
 
-interface BaseSingleInputDateFieldProps {
+export interface BaseSingleInputDateFieldProps {
   /**
    * The `input` field's `name` attribute
    */
@@ -307,7 +307,6 @@ const SingleInputDateField = (props: SingleInputDateFieldProps) => {
         <div ref={dayPickerRef} role="dialog" onKeyDown={handleDayPickerKeyDown}>
           <CustomDayPicker
             selected={date}
-            required
             onSelect={handlePickerChange}
             defaultMonth={date ?? defaultMonth}
             {...{
