@@ -89,10 +89,9 @@ const ActionMenu = function (props: ActionMenuProps) {
                 <a
                   href={link.href}
                   aria-label={link.ariaLabel}
-                  // TODO: send the link's rendered text with
-                  // https://jira.cms.gov/browse/CMSDS-4659. link.label is a ReactNode, so
-                  // .toString() sends an element label as "[object Object]".
-                  onClick={() => sendHeaderEvent(link.label?.toString() ?? '', link.href)}
+                  onClick={(event) =>
+                    sendHeaderEvent(event.currentTarget.textContent ?? '', link.href)
+                  }
                   className={classnames('hc-c-logged-out-links__link', link.className)}
                 >
                   {link.label}
