@@ -108,6 +108,25 @@ describe('ActionMenu', function () {
       expect(tealiumMock).toHaveBeenCalledWith(expect.objectContaining({ text: '' }));
     });
 
+    it('sends the full link text when a nested element in the action menu label is clicked', () => {
+      renderForAnalytics({
+        links: [
+          {
+            label: (
+              <span>
+                Get <strong>coverage</strong>
+              </span>
+            ),
+            href: 'https://www.zombo.com',
+          },
+        ],
+      });
+
+      fireEvent.click(screen.getByText('coverage'));
+
+      expect(tealiumMock).toHaveBeenCalledWith(expect.objectContaining({ text: 'Get coverage' }));
+    });
+
     it('sends analytics event when logged-out menu opened', () => {
       renderForAnalytics({
         links: [{ label: 'label', href: 'href' }],
