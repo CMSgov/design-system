@@ -1,26 +1,11 @@
 @use '../layout' as *;
 @use '../mixins';
 
-// Because import of stylesheets in node_modules would have to be supported by
-// downstream projects--and we have no guarantee that it will--it is necessary
-// for us to define the react-day-picker styles in our own stylesheets. The
-// risk is that if we make changes, they are not guaranteed to work for future
-// versions of this library. To mitigate this risk, we should avoid modifying
-// the source rules.
-// @use 'react-day-picker/dist/style.css';
-
-/* stylelint-disable declaration-no-important -- Ignore inlined 3rd party styles */
-:root {
-  --rdp-cell-size: #{$spacer-5};
-  --rdp-accent-color: var(--color-primary);
-  --rdp-background-color: var(--day-picker-button__background-color--hover);
-  /* Added this variable for consistency */
-  --rdp-active-color: var(--color-primary-darkest);
-  /* Outline border for focused elements */
-  --rdp-outline: none;
-  /* Outline border for focused and selected elements */
-  --rdp-outline-selected: none;
-}
+// react-day-picker's stylesheet is copied in below, verbatim, instead of
+// imported: the gulp Sass build passes no package importer, so
+// `@use 'react-day-picker/style.css'` doesn't resolve. Keep the copy identical
+// to node_modules/react-day-picker/src/style.css so it can be re-synced on
+// upgrade, and put overrides after the block.
 
 /*******************************************************************************
  *                                                                             *
@@ -28,313 +13,459 @@
  *                  (Avoid modifying. See comment above.)                      *
  *                                                                             *
  *******************************************************************************/
+/* stylelint-disable -- Vendored react-day-picker v10 stylesheet, kept verbatim so it can be re-synced */
+/* Variables declaration */
+.rdp-root {
+  --rdp-accent-color: blue; /* The accent color used for selected days and UI elements. */
+  --rdp-accent-background-color: #f0f0ff; /* The accent background color used for selected days and UI elements. */
 
-.rdp {
-  margin: 1em;
-  z-index: 1;
+  --rdp-day-height: 44px; /* The height of the day cells. */
+  --rdp-day-width: 44px; /* The width of the day cells. */
+
+  --rdp-day_button-border-radius: 100%; /* The border radius of the day cells. */
+  --rdp-day_button-border: 2px solid transparent; /* The border of the day cells. */
+  --rdp-day_button-height: 42px; /* The height of the day cells. */
+  --rdp-day_button-width: 42px; /* The width of the day cells. */
+
+  --rdp-selected-border: 2px solid var(--rdp-accent-color); /* The border of the selected days. */
+  --rdp-disabled-opacity: 0.5; /* The opacity of the disabled days. */
+  --rdp-outside-opacity: 0.75; /* The opacity of the days outside the current month. */
+  --rdp-today-color: var(--rdp-accent-color); /* The color of the today's date. */
+
+  --rdp-dropdown-gap: 0.5rem; /* The gap between the dropdowns used in the month captons. */
+
+  --rdp-months-gap: 2rem; /* The gap between the months in the multi-month view. */
+
+  --rdp-nav_button-disabled-opacity: 0.5; /* The opacity of the disabled navigation buttons. */
+  --rdp-nav_button-height: 2.25rem; /* The height of the navigation buttons. */
+  --rdp-nav_button-width: 2.25rem; /* The width of the navigation buttons. */
+  --rdp-nav-height: 2.75rem; /* The height of the navigation bar. */
+
+  --rdp-range_middle-background-color: var(
+    --rdp-accent-background-color
+  ); /* The color of the background for days in the middle of a range. */
+  --rdp-range_middle-color: inherit; /* The color of the range text. */
+
+  --rdp-range_start-color: white; /* The color of the range text. */
+  --rdp-range_start-background: linear-gradient(
+    var(--rdp-gradient-direction),
+    transparent 50%,
+    var(--rdp-range_middle-background-color) 50%
+  ); /* Used for the background of the start of the selected range. */
+  --rdp-range_start-date-background-color: var(
+    --rdp-accent-color
+  ); /* The background color of the date when at the start of the selected range. */
+
+  --rdp-range_end-background: linear-gradient(
+    var(--rdp-gradient-direction),
+    var(--rdp-range_middle-background-color) 50%,
+    transparent 50%
+  ); /* Used for the background of the end of the selected range. */
+  --rdp-range_end-color: white; /* The color of the range text. */
+  --rdp-range_end-date-background-color: var(
+    --rdp-accent-color
+  ); /* The background color of the date when at the end of the selected range. */
+
+  --rdp-week_number-border-radius: 100%; /* The border radius of the week number. */
+  --rdp-week_number-border: 2px solid transparent; /* The border of the week number. */
+
+  --rdp-week_number-height: var(--rdp-day-height); /* The height of the week number cells. */
+  --rdp-week_number-opacity: 0.75; /* The opacity of the week number. */
+  --rdp-week_number-width: var(--rdp-day-width); /* The width of the week number cells. */
+  --rdp-weeknumber-text-align: center; /* The text alignment of the weekday cells. */
+
+  --rdp-weekday-opacity: 0.75; /* The opacity of the weekday. */
+  --rdp-weekday-padding: 0.5rem 0rem; /* The padding of the weekday. */
+  --rdp-weekday-text-align: center; /* The text alignment of the weekday cells. */
+
+  --rdp-gradient-direction: 90deg;
+
+  --rdp-animation_duration: 0.3s;
+  --rdp-animation_timing: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Hide elements for devices that are not screen readers */
-.rdp-vhidden {
-  appearance: none;
-  background: transparent;
-  border: 0 !important;
+.rdp-root[dir='rtl'] {
+  --rdp-gradient-direction: -90deg;
+}
+
+.rdp-root[data-broadcast-calendar='true'] {
+  --rdp-outside-opacity: unset;
+}
+
+/* Root of the component. */
+.rdp-root {
+  position: relative; /* Required to position the navigation toolbar. */
   box-sizing: border-box;
-  clip: rect(1px, 1px, 1px, 1px) !important;
-  height: 1px !important;
-  margin: 0;
-  overflow: hidden !important;
-  padding: 0 !important;
-  position: absolute !important;
-  top: 0;
-  width: 1px !important;
 }
 
-/* Buttons */
-.rdp-button_reset {
-  appearance: none;
-  background: none;
-  color: inherit;
-  cursor: default;
-  font: inherit;
-  margin: 0;
-  outline: none;
-  padding: 0;
-  position: relative;
+.rdp-root * {
+  box-sizing: border-box;
 }
 
-.rdp-button {
-  border: 2px solid transparent;
-}
-
-.rdp-button:not(:disabled) {
-  cursor: pointer;
-}
-
-.rdp-button:focus,
-.rdp-button:active {
-  background-color: var(--rdp-background-color);
-  border: var(--rdp-outline);
-  color: inherit;
-}
-
-.rdp-button:hover:not(:disabled) {
-  background-color: var(--rdp-background-color);
-}
-
-.rdp-months {
-  display: flex;
-}
-
-.rdp-month {
-  margin: 0 1em;
-}
-
-.rdp-month:first-child {
-  margin-left: 0;
-}
-
-.rdp-month:last-child {
-  margin-right: 0;
-}
-
-.rdp-table {
-  border-collapse: collapse;
-  margin: 0;
-  max-width: calc(var(--rdp-cell-size) * 7);
-}
-
-.rdp-with_weeknumber .rdp-table {
-  border-collapse: collapse;
-  max-width: calc(var(--rdp-cell-size) * 8);
-}
-
-.rdp-caption {
-  align-items: center;
-  display: flex;
-  justify-content: space-between;
-  padding: 0;
-  text-align: start;
-}
-
-.rdp-multiple_months .rdp-caption {
-  display: block;
-  position: relative;
+.rdp-day {
+  width: var(--rdp-day-width);
+  height: var(--rdp-day-height);
   text-align: center;
 }
 
-.rdp-caption_dropdowns {
-  display: inline-flex;
-  position: relative;
+.rdp-day_button {
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+
+  width: var(--rdp-day_button-width);
+  height: var(--rdp-day_button-height);
+  border: var(--rdp-day_button-border);
+  border-radius: var(--rdp-day_button-border-radius);
+}
+
+.rdp-day_button:disabled {
+  cursor: revert;
 }
 
 .rdp-caption_label {
-  align-items: center;
-  border: 0;
-  border: 2px solid transparent;
-  color: currentColor;
-  display: inline-flex;
-  font-family: inherit;
-  font-size: 140%;
-  font-weight: bold;
-  margin: 0;
-  padding: 0 0.25em;
-  position: relative;
-  white-space: nowrap;
   z-index: 1;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+
+  white-space: nowrap;
+  border: 0;
+}
+
+.rdp-dropdown:focus-visible ~ .rdp-caption_label {
+  outline: 5px auto Highlight;
+  /* biome-ignore lint/suspicious/noDuplicateProperties: backward compatibility */
+  outline: 5px auto -webkit-focus-ring-color;
+}
+
+.rdp-button_next,
+.rdp-button_previous {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  appearance: none;
+
+  width: var(--rdp-nav_button-width);
+  height: var(--rdp-nav_button-height);
+}
+
+.rdp-button_next:disabled,
+.rdp-button_next[aria-disabled='true'],
+.rdp-button_previous:disabled,
+.rdp-button_previous[aria-disabled='true'] {
+  cursor: revert;
+
+  opacity: var(--rdp-nav_button-disabled-opacity);
+}
+
+.rdp-chevron {
+  display: inline-block;
+  fill: var(--rdp-accent-color);
+}
+
+.rdp-root[dir='rtl'] .rdp-nav .rdp-chevron {
+  transform: rotate(180deg);
+  transform-origin: 50%;
+}
+
+.rdp-dropdowns {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rdp-dropdown-gap);
+}
+.rdp-dropdown {
+  z-index: 2;
+
+  /* Reset */
+  opacity: 0;
+  appearance: none;
+  position: absolute;
+  inset-block-start: 0;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: inherit;
+  border: none;
+  line-height: inherit;
+}
+
+.rdp-dropdown_root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rdp-dropdown_root[data-disabled='true'] .rdp-chevron {
+  opacity: var(--rdp-disabled-opacity);
+}
+
+.rdp-month_caption {
+  display: flex;
+  align-content: center;
+  height: var(--rdp-nav-height);
+  font-weight: bold;
+  font-size: large;
+}
+
+.rdp-root[data-nav-layout='around'] .rdp-month,
+.rdp-root[data-nav-layout='after'] .rdp-month {
+  position: relative;
+}
+
+.rdp-root[data-nav-layout='around'] .rdp-month_caption {
+  justify-content: center;
+  margin-inline-start: var(--rdp-nav_button-width);
+  margin-inline-end: var(--rdp-nav_button-width);
+  position: relative;
+}
+
+.rdp-root[data-nav-layout='around'] .rdp-button_previous {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  height: var(--rdp-nav-height);
+  display: inline-flex;
+}
+
+.rdp-root[data-nav-layout='around'] .rdp-button_next {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  height: var(--rdp-nav-height);
+  display: inline-flex;
+  justify-content: center;
+}
+
+.rdp-months {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rdp-months-gap);
+  max-width: fit-content;
+}
+
+.rdp-month_grid {
+  border-collapse: collapse;
 }
 
 .rdp-nav {
-  white-space: nowrap;
-}
-
-.rdp-multiple_months .rdp-caption_start .rdp-nav {
-  left: 0;
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-}
+  inset-block-start: 0;
+  inset-inline-end: 0;
 
-.rdp-multiple_months .rdp-caption_end .rdp-nav {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.rdp-nav_button {
-  align-items: center;
-  border-radius: 100%;
-  display: inline-flex;
-  height: var(--rdp-cell-size);
-  justify-content: center;
-  padding: 0.25em;
-  width: var(--rdp-cell-size);
-}
-
-/* ---------- */
-/* Dropdowns  */
-/* ---------- */
-
-.rdp-dropdown_year,
-.rdp-dropdown_month {
-  align-items: center;
-  display: inline-flex;
-  position: relative;
-}
-
-.rdp-dropdown {
-  appearance: none;
-  background-color: transparent;
-  border: none;
-  bottom: 0;
-  cursor: inherit;
-  font-family: inherit;
-  font-size: inherit;
-  left: 0;
-  line-height: inherit;
-  margin: 0;
-  opacity: 0;
-  padding: 0;
-  position: absolute;
-  top: 0;
-  width: 100%;
-  z-index: 2;
-}
-
-.rdp-dropdown:disabled {
-  color: unset;
-  opacity: unset;
-}
-
-.rdp-dropdown:focus:not(:disabled) + .rdp-caption_label,
-.rdp-dropdown:active:not(:disabled) + .rdp-caption_label {
-  background-color: var(--rdp-background-color);
-  border: var(--rdp-outline);
-  border-radius: 6px;
-}
-
-.rdp-dropdown_icon {
-  margin: 0 0 0 5px;
-}
-
-.rdp-head {
-  border: 0;
-}
-
-.rdp-head_row,
-.rdp-row {
-  height: 100%;
-}
-
-.rdp-head_cell {
-  font-size: 0.75em;
-  font-weight: 700;
-  height: 100%;
-  height: var(--rdp-cell-size);
-  padding: 0;
-  text-align: center;
-  text-transform: uppercase;
-  vertical-align: middle;
-}
-
-.rdp-tbody {
-  border: 0;
-}
-
-.rdp-tfoot {
-  margin: 0.5em;
-}
-
-.rdp-cell {
-  height: 100%;
-  height: var(--rdp-cell-size);
-  padding: 0;
-  text-align: center;
-  width: var(--rdp-cell-size);
-}
-
-.rdp-weeknumber {
-  font-size: 0.75em;
-}
-
-.rdp-weeknumber,
-.rdp-day {
-  align-items: center;
-  border: 2px solid transparent;
-  border-radius: 100%;
-  box-sizing: border-box;
   display: flex;
-  height: var(--rdp-cell-size);
-  justify-content: center;
-  margin: 0;
-  max-width: var(--rdp-cell-size);
-  overflow: hidden;
-  width: var(--rdp-cell-size);
+  align-items: center;
+
+  height: var(--rdp-nav-height);
 }
 
-.rdp-day_today:not(.rdp-day_outside) {
+.rdp-weekday {
+  opacity: var(--rdp-weekday-opacity);
+  padding: var(--rdp-weekday-padding);
+  font-weight: 500;
+  font-size: smaller;
+  text-align: var(--rdp-weekday-text-align);
+  text-transform: var(--rdp-weekday-text-transform);
+}
+
+.rdp-week_number {
+  opacity: var(--rdp-week_number-opacity);
+  font-weight: 400;
+  font-size: small;
+  height: var(--rdp-week_number-height);
+  width: var(--rdp-week_number-width);
+  border: var(--rdp-week_number-border);
+  border-radius: var(--rdp-week_number-border-radius);
+  text-align: var(--rdp-weeknumber-text-align);
+}
+
+/* DAY MODIFIERS */
+.rdp-today:not(.rdp-outside) {
+  color: var(--rdp-today-color);
+}
+
+.rdp-selected {
   font-weight: bold;
+  font-size: large;
 }
 
-.rdp-day_selected:not(:disabled),
-.rdp-day_selected:focus:not(:disabled),
-.rdp-day_selected:active:not(:disabled),
-.rdp-day_selected:hover:not(:disabled) {
-  background-color: var(--rdp-accent-color);
-  color: white;
+.rdp-selected .rdp-day_button {
+  border: var(--rdp-selected-border);
 }
 
-.rdp-day_selected:focus:not(:disabled) {
-  border: var(--rdp-outline-selected);
+.rdp-outside {
+  opacity: var(--rdp-outside-opacity);
 }
 
-.rdp-day_disabled {
-  overflow: visible;
-  color: var(--color-muted);
+.rdp-disabled:not(.rdp-selected) {
+  opacity: var(--rdp-disabled-opacity);
+}
 
-  &::after {
-    background: var(--color-muted);
-    content: '';
-    display: block;
-    position: absolute;
-    width: calc(100% + 4px);
-    height: 2px;
+.rdp-hidden {
+  visibility: hidden;
+  color: var(--rdp-range_start-color);
+}
 
-    @media (forced-colors: active) {
-      background-color: GrayText;
-      cursor: not-allowed;
-    }
+.rdp-range_start {
+  background: var(--rdp-range_start-background);
+}
+
+.rdp-range_start .rdp-day_button {
+  background-color: var(--rdp-range_start-date-background-color);
+  color: var(--rdp-range_start-color);
+}
+
+.rdp-range_middle {
+  background-color: var(--rdp-range_middle-background-color);
+}
+
+.rdp-range_middle .rdp-day_button {
+  border: unset;
+  border-radius: unset;
+  color: var(--rdp-range_middle-color);
+}
+
+.rdp-range_end {
+  background: var(--rdp-range_end-background);
+  color: var(--rdp-range_end-color);
+}
+
+.rdp-range_end .rdp-day_button {
+  color: var(--rdp-range_start-color);
+  background-color: var(--rdp-range_end-date-background-color);
+}
+
+.rdp-range_start.rdp-range_end {
+  background: revert;
+}
+
+.rdp-focusable {
+  cursor: pointer;
+}
+
+@keyframes rdp-slide_in_left {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
   }
 }
 
-.rdp:not([dir='rtl']) .rdp-day_range_start:not(.rdp-day_range_end) {
-  border-bottom-right-radius: 0;
-  border-top-right-radius: 0;
+@keyframes rdp-slide_in_right {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
-.rdp:not([dir='rtl']) .rdp-day_range_end:not(.rdp-day_range_start) {
-  border-bottom-left-radius: 0;
-  border-top-left-radius: 0;
+@keyframes rdp-slide_out_left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
 
-.rdp[dir='rtl'] .rdp-day_range_start:not(.rdp-day_range_end) {
-  border-bottom-left-radius: 0;
-  border-top-left-radius: 0;
+@keyframes rdp-slide_out_right {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
 
-.rdp[dir='rtl'] .rdp-day_range_end:not(.rdp-day_range_start) {
-  border-bottom-right-radius: 0;
-  border-top-right-radius: 0;
+.rdp-weeks_before_enter {
+  animation: rdp-slide_in_left var(--rdp-animation_duration) var(--rdp-animation_timing) forwards;
 }
 
-.rdp-day_range_end.rdp-day_range_start {
-  border-radius: 100%;
+.rdp-weeks_before_exit {
+  animation: rdp-slide_out_left var(--rdp-animation_duration) var(--rdp-animation_timing) forwards;
 }
 
-.rdp-day_range_middle {
-  border-radius: 0;
+.rdp-weeks_after_enter {
+  animation: rdp-slide_in_right var(--rdp-animation_duration) var(--rdp-animation_timing) forwards;
 }
+
+.rdp-weeks_after_exit {
+  animation: rdp-slide_out_right var(--rdp-animation_duration) var(--rdp-animation_timing) forwards;
+}
+
+.rdp-root[dir='rtl'] .rdp-weeks_after_enter {
+  animation: rdp-slide_in_left var(--rdp-animation_duration) var(--rdp-animation_timing) forwards;
+}
+
+.rdp-root[dir='rtl'] .rdp-weeks_before_exit {
+  animation: rdp-slide_out_right var(--rdp-animation_duration) var(--rdp-animation_timing) forwards;
+}
+
+.rdp-root[dir='rtl'] .rdp-weeks_before_enter {
+  animation: rdp-slide_in_right var(--rdp-animation_duration) var(--rdp-animation_timing) forwards;
+}
+
+.rdp-root[dir='rtl'] .rdp-weeks_after_exit {
+  animation: rdp-slide_out_left var(--rdp-animation_duration) var(--rdp-animation_timing) forwards;
+}
+
+@keyframes rdp-fade_in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rdp-fade_out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.rdp-caption_after_enter {
+  animation: rdp-fade_in var(--rdp-animation_duration) var(--rdp-animation_timing) forwards;
+}
+
+.rdp-caption_after_exit {
+  animation: rdp-fade_out var(--rdp-animation_duration) var(--rdp-animation_timing) forwards;
+}
+
+.rdp-caption_before_enter {
+  animation: rdp-fade_in var(--rdp-animation_duration) var(--rdp-animation_timing) forwards;
+}
+
+.rdp-caption_before_exit {
+  animation: rdp-fade_out var(--rdp-animation_duration) var(--rdp-animation_timing) forwards;
+}
+/* stylelint-enable */
 
 /*******************************************************************************
  *                                                                             *
@@ -416,7 +547,6 @@
   height: 14px;
   width: 14px;
 }
-/* stylelint-enable */
 
 // Style the two nav arrows for switching months
 .ds-c-single-input-date-field__nav {
