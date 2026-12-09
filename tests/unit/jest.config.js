@@ -30,6 +30,7 @@ const conditionalWebComponentsConfig = useWebComponents
 
 module.exports = {
   rootDir: '../..',
+  roots: ['<rootDir>/packages', '<rootDir>/tests'],
   testEnvironment: 'jsdom',
   testURL: 'http://localhost',
   setupFiles: [require.resolve('react-app-polyfill/stable')],
