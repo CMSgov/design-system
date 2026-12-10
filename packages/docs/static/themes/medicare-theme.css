@@ -436,6 +436,7 @@
 --drawer__background-color: var(--color-background);
 --drawer__border-color: var(--color-border);
 --drawer-close__color: var(--color-black);
+--drawer-dropdown__background-color--highlighted: var(--color-primary-lighter);
 --drawer-toggle__background-color--hover: var(--color-info);
 --drawer-toggle__background-color--hover--inverse: var(--color-white);
 --drawer-toggle__color--hover: var(--color-white);

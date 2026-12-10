@@ -113,7 +113,7 @@
 
 // Styles for dropdown elements that are highlighted
 .ds-c-dropdown__menu-item--highlighted {
-  background-color: var(--color-primary-lightest);
+  background-color: var(--drawer-dropdown__background-color--highlighted);
   outline: none;
 
   @media (forced-colors: active) {

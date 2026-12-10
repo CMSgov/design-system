@@ -1355,6 +1355,11 @@
           "$value": "{theme.color.black}"
         }
       },
+      "dropdown": {
+        "background-color--highlighted": {
+          "$value": "{theme.color.primary-lighter}"
+        }
+      },
       "toggle": {
         "background-color--hover": {
           "$value": "{theme.color.info}"

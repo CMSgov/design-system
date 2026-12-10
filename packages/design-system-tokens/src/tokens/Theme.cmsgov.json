@@ -1244,6 +1244,11 @@
           "$value": "{theme.color.black}"
         }
       },
+      "dropdown": {
+        "background-color--highlighted": {
+          "$value": "{theme.color.primary-lightest}"
+        }
+      },
       "toggle": {
         "background-color--hover": {
           "$value": "{theme.color.info}"
