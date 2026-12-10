@@ -1355,11 +1355,6 @@
           "$value": "{theme.color.black}"
         }
       },
-      "dropdown": {
-        "background-color--highlighted": {
-          "$value": "{theme.color.primary-lighter}"
-        }
-      },
       "toggle": {
         "background-color--hover": {
           "$value": "{theme.color.info}"
@@ -1386,6 +1381,11 @@
       },
       "animation-timing": {
         "$value": "{animation.speed.2}"
+      }
+    },
+    "dropdown": {
+      "background-color--highlighted": {
+        "$value": "{theme.color.primary-lighter}"
       }
     },
     "filter-chip": {

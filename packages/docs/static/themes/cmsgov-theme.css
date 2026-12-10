@@ -409,7 +409,6 @@
 --drawer__background-color: var(--color-background);
 --drawer__border-color: var(--color-border);
 --drawer-close__color: var(--color-black);
---drawer-dropdown__background-color--highlighted: var(--color-primary-lightest);
 --drawer-toggle__background-color--hover: var(--color-info);
 --drawer-toggle__background-color--hover--inverse: var(--color-white);
 --drawer-toggle__color--hover: var(--color-white);
@@ -417,6 +416,7 @@
 --drawer-header__background-color: var(--color-gray-lightest);
 --drawer-footer__background-color: var(--color-info-lightest);
 --drawer__animation-timing: var(--animation-speed-2);
+--dropdown__background-color--highlighted: var(--color-primary-lightest);
 --filter-chip__background-color: var(--color-primary-lightest);
 --filter-chip__background-color--active: var(--color-primary);
 --filter-chip__background-color--hover: var(--color-primary);
