@@ -474,6 +474,27 @@
  *                                                                             *
  *******************************************************************************/
 
+// react-day-picker declares its variables on .rdp-root, so override them there
+.rdp-root {
+  --rdp-day-height: #{$spacer-5};
+  --rdp-day-width: #{$spacer-5};
+  --rdp-day_button-height: #{$spacer-5};
+  --rdp-day_button-width: #{$spacer-5};
+  --rdp-accent-color: var(--color-primary);
+  --rdp-accent-background-color: var(--day-picker-button__background-color--hover);
+  /* Added this variable for consistency */
+  --rdp-active-color: var(--color-primary-darkest);
+  --rdp-disabled-opacity: 1;
+  --rdp-weekday-opacity: 1;
+  --rdp-weekday-padding: 0;
+  --rdp-weekday-text-transform: uppercase;
+}
+
+// Drop the browser's default cell padding so day buttons fill their cells
+.rdp-day {
+  padding: 0;
+}
+
 // Put the month and year dropdowns in a fixed two-column layout so that they
 // don't shift around off center when the month changes (because different months
 // are different lengths).
@@ -589,13 +610,12 @@
 .ds-c-single-input-date-field {
   position: relative;
 
-  .rdp {
+  .rdp-root {
     background-color: var(--color-background);
     border: 1px solid var(--color-gray-dark);
     border-radius: 8px;
     box-shadow: 0 0 17px 0 var(--color-gray-light);
     left: 0;
-    margin: 0;
     margin-top: $spacer-1;
     padding: $spacer-2;
     position: absolute;
