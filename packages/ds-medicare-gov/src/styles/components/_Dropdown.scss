@@ -36,6 +36,7 @@
   border-block-end: 1px solid var(--color-gray-light);
 }
 
+.ds-c-dropdown__menu-item--selected,
 .ds-c-dropdown__menu-item:has(+ .ds-c-dropdown__menu-item--selected) {
   border-block-end-color: var(--color-primary);
 }
@@ -43,4 +44,5 @@
 .ds-c-dropdown__menu > .ds-c-dropdown__menu-item:last-child {
   border-radius: 0 0 8px 8px;
   border-block-end-color: transparent;
+  background-clip: border-box;
 }
