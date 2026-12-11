@@ -18,3 +18,29 @@
   clip-path: none;
   overflow: hidden;
 }
+
+.ds-c-dropdown__menu {
+  box-sizing: border-box;
+  padding: 8px 12px;
+}
+
+.ds-c-dropdown__menu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px 8px;
+  border-bottom: 1px solid var(--color-gray-light);
+}
+
+.ds-c-dropdown__menu-item {
+  border-block-end: 1px solid var(--color-gray-light);
+}
+
+.ds-c-dropdown__menu-item:has(+ .ds-c-dropdown__menu-item--selected) {
+  border-block-end-color: var(--color-primary);
+}
+
+.ds-c-dropdown__menu > .ds-c-dropdown__menu-item:last-child {
+  border-radius: 0 0 8px 8px;
+  border-block-end-color: transparent;
+}
