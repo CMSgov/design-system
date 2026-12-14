@@ -275,6 +275,21 @@ describe('SingleInputDateField', function () {
       expect(dialog.getByRole('combobox', { name: 'Año' })).toBeInTheDocument();
     });
 
+    it('names the calendar button for its state in Spanish', async () => {
+      i18n.setLanguage('es');
+
+      const { user } = renderPicker();
+
+      const openButton = screen.getByRole('button', {
+        name: 'Abrir el cuadro para seleccionar el calendario',
+      });
+      await user.click(openButton);
+
+      expect(
+        screen.getByRole('button', { name: 'Cerrar el cuadro para seleccionar el calendario' })
+      ).toBeInTheDocument();
+    });
+
     it('labels the picker navigation and dropdowns in English', async () => {
       const { user } = renderPicker();
 
