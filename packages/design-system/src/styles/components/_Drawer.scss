@@ -99,8 +99,8 @@
   align-self: flex-start;
 }
 
-// The heading has no tabindex by default; this applies if it's made focusable,
-// for example through `headingRef`.
+// The heading has no tabindex, so this only applies if a consumer adds one
+// (for example, through `headingRef`).
 .ds-c-drawer__header-heading:focus {
   @include mixins.focus-styles;
 }
