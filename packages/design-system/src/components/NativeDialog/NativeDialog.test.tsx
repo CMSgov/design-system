@@ -57,6 +57,12 @@ describe('NativeDialog', function () {
     }
   );
 
+  it('does not set a tabindex on the <dialog> element', () => {
+    // The HTML spec says the tabindex attribute must not be specified on dialog elements.
+    renderNativeDialog();
+    expect(screen.getByRole('dialog')).not.toHaveAttribute('tabindex');
+  });
+
   it('throws an error if the isOpen prop is undefined', () => {
     const error = jest.spyOn(console, 'error').mockImplementation(() => null);
     expect(() => renderNativeDialog({ isOpen: undefined })).toThrow();

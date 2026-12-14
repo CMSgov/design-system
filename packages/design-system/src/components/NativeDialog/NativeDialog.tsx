@@ -133,7 +133,7 @@ export const NativeDialog = ({
   }, [exit, backdropClickExits]);
 
   return (
-    <dialog ref={dialogRef} {...dialogProps} tabIndex={-1}>
+    <dialog ref={dialogRef} {...dialogProps}>
       {children}
     </dialog>
   );
