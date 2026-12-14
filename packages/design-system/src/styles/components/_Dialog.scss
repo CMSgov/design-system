@@ -30,8 +30,9 @@
   text-align: start;
   width: 95%; // provide space for the background layer to peek through
 
-  // We set default focus to the role="document" div, but we don't want
-  // to show the default focus halo
+  // The window has no tabindex and nothing focuses it: the browser's dialog
+  // focusing steps choose initial focus. If it's ever made focusable, don't
+  // show the default focus halo.
   &:focus {
     outline: none;
   }
