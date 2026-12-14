@@ -620,37 +620,27 @@
 }
 
 // Style the two nav arrows for switching months
-.ds-c-single-input-date-field__nav {
-  appearance: none;
-  background-color: transparent;
-  border: none;
+.rdp-button_previous,
+.rdp-button_next {
   border-radius: var(--text-input__border-radius);
   color: var(--color-primary);
-  cursor: pointer;
-  display: inline-block;
-  padding: $spacer-1;
 
-  &:hover:not(:disabled) {
+  &:hover:not([aria-disabled='true']) {
     background-color: var(--day-picker-button__background-color--hover);
     color: var(--color-primary-darker); // TODO: Use tokens same as link-hover-color
   }
 
-  &:focus,
-  &:active:not(:disabled) {
+  &:focus:not([aria-disabled='true']),
+  &:active:not([aria-disabled='true']) {
     @include mixins.focus-styles;
   }
 
-  &:active:not(:disabled) {
+  &:active:not([aria-disabled='true']) {
     background-color: var(--button-solid__background-color--active);
     color: var(--color-white);
   }
 
-  .ds-c-icon--arrow {
-    height: 19px;
-    width: 19px;
-  }
-
-  &:disabled {
+  &[aria-disabled='true'] {
     pointer-events: none;
     visibility: hidden;
   }
