@@ -65,7 +65,7 @@
     "classnames": "^2.2.5",
     "date-fns": "^4.3.0",
     "ev-emitter": "^2.1.2",
-    "globby": "^16.0.0",
+    "globby": "^17.0.0",
     "inquirer": "^14.0.0",
     "lodash": "^4.17.21",
     "ora": "^10.0.0",
