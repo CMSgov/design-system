@@ -1,11 +1,14 @@
 @use '../layout' as *;
 @use '../mixins';
 
-// react-day-picker's stylesheet is copied in below, verbatim, instead of
-// imported: the gulp Sass build passes no package importer, so
+// react-day-picker's stylesheet is copied in below instead of imported: the
+// gulp Sass build passes no package importer, so
 // `@use 'react-day-picker/style.css'` doesn't resolve. Keep the copy identical
-// to node_modules/react-day-picker/src/style.css so it can be re-synced on
-// upgrade, and put overrides after the block.
+// to node_modules/react-day-picker/src/style.css after Prettier, so it can be
+// re-synced on upgrade, and put overrides after the block. To re-sync, replace
+// the block with the output of this command, run from the repo root:
+//
+//   npx prettier --parser scss --stdin-filepath packages/design-system/src/styles/components/_SingleInputDateField.scss < node_modules/react-day-picker/src/style.css
 
 /*******************************************************************************
  *                                                                             *
@@ -13,7 +16,7 @@
  *                  (Avoid modifying. See comment above.)                      *
  *                                                                             *
  *******************************************************************************/
-/* stylelint-disable -- Vendored react-day-picker v10 stylesheet, kept verbatim so it can be re-synced */
+/* stylelint-disable -- Vendored react-day-picker v10 stylesheet, kept identical after Prettier so it can be re-synced */
 /* Variables declaration */
 .rdp-root {
   --rdp-accent-color: blue; /* The accent color used for selected days and UI elements. */
