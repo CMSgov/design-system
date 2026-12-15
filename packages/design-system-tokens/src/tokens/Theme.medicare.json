@@ -1386,6 +1386,9 @@
     "dropdown": {
       "background-color--highlighted": {
         "$value": "{theme.color.primary-lighter}"
+      },
+      "menu-box-shadow": {
+        "$value": "0 8px 16px 0 #00000014"
       }
     },
     "filter-chip": {
