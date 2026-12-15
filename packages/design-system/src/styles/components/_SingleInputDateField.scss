@@ -6,7 +6,8 @@
 // `@use 'react-day-picker/style.css'` doesn't resolve. Keep the copy identical
 // to node_modules/react-day-picker/src/style.css after Prettier, so it can be
 // re-synced on upgrade, and put overrides after the block. To re-sync, replace
-// the block with the output of this command, run from the repo root:
+// the lines between the stylelint-disable and stylelint-enable comments with
+// the output of this command, run from the repo root:
 //
 //   npx prettier --parser scss --stdin-filepath packages/design-system/src/styles/components/_SingleInputDateField.scss < node_modules/react-day-picker/src/style.css
 
