@@ -12,11 +12,11 @@ core:
 healthcare:
   figmaNodeId: 7-101
 medicare:
-  figmaNodeId: 7-101
+  figmaNodeId: 887-63335
+
 ---
 
 import {
-  Alert,
   Table,
   TableBody,
   TableCaption,
@@ -31,6 +31,37 @@ import {
 
 <StorybookExample componentName="table" storyId="components-table--multi-header-table" />
 
+## Guidance
+
+### When to use
+
+- When displaying tabular information, such as statistical data.
+- When users need to compare sets of information.
+
+### When to consider alternatives
+
+<ThemeContent onlyThemes={['medicare']}>
+
+  - Depending on the type of non-tabular content, consider using other presentation formats such as [lists](/foundation/typography/lists/) or [cards](/components/card).
+
+</ThemeContent>
+
+<ThemeContent onlyThemes={['cmsgov, healthcare, core']}>
+
+  - Depending on the type of content, consider using other presentation formats such as [lists](/foundation/typography/lists/).
+
+</ThemeContent>
+
+### Usage
+
+- Right-align numerical data in tables. You can use the `align` prop on the TableCell to accomplish this. Right alignment makes it easier to scan and compare numerical values.
+
+### Accessibility
+
+- Tables can have two levels of headers. Each header cell should have `scope="col"` or `scope="row"`. [Learn more about the "scope" attribute.](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/th#attr-scope)
+- Complex tables are tables with more than two levels of headers. Each header should be given a unique `id` and each data cell should have a `headers` attribute with each related header cell’s `id` listed.
+- When adding a title to a table, include it in a `<caption>` tag inside of the `<table>` element.
+
 ## Code
 
 ### React
@@ -42,28 +73,6 @@ import {
 The following CSS variables can be overridden to customize Table components:
 
 <ComponentThemeOptions componentname="table" />
-
-## Guidance
-
-### When to use
-
-- When you need tabular information, such as statistical data.
-- When users need to compare sets of information.
-
-### When to consider alternatives
-
-- Depending on the type of content, consider using other presentation formats such as definition lists or hierarchical lists.
-- If you're writing out name / value pairs, there's often a more compact way compared to using a table.
-
-### Usage
-
-- Right-align numerical data in tables. You can use the `align` prop on the TableCell to accomplish this. Right alignment makes it easier to scan and compare numerical values.
-
-### Accessibility
-
-- Tables can have two levels of headers. Each header cell should have `scope="col"` or `scope="row"`. [Learn more about the "scope" attribute.](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/th#attr-scope)
-- Complex tables are tables with more than two levels of headers. Each header should be given a unique `id` and each data cell should have a `headers` attribute with each related header cell’s `id` listed.
-- When adding a title to a table, include it in a `<caption>` tag inside of the `<table>` element.
 
 ## Learn more
 
