@@ -45,3 +45,11 @@
   border-radius: 0 0 var(--radius-large) var(--radius-large);
   border-block-end-color: transparent;
 }
+
+.ds-c-dropdown__menu-item-group ul[role='group'] {
+  padding-inline: var(--spacer-2);
+}
+
+.ds-c-dropdown__menu-item-group .ds-c-dropdown__menu-item {
+  padding-inline: var(--spacer-1);
+}
