@@ -162,8 +162,8 @@
     "editText": "Editar"
   },
   "singleInputDateField": {
-    "close": "Abrir el cuadro para seleccionar el calendario",
-    "open": "Cerrar el cuadra para seleccionar el calendario",
+    "close": "Cerrar el cuadro para seleccionar el calendario",
+    "open": "Abrir el cuadro para seleccionar el calendario",
     "arrowKeyInstructions": "Las teclas de flecha pueden navegar por las fechas",
     "labelPrevious": "Ir al mes anterior",
     "labelNext": "Ir al próximo mes",
