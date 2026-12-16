@@ -1389,7 +1389,7 @@
       },
       "menu": {
         "box-shadow": {
-          "$value": "0 8px 16px 0 #00000014"
+          "$value": "0 8px 16px 0 rgba(0, 0, 0, 0.08)"
         }
       }
     },
