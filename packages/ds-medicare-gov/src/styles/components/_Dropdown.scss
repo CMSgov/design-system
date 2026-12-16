@@ -47,6 +47,10 @@
   border-block-end-color: transparent;
 }
 
+.ds-c-dropdown__menu > .ds-c-dropdown__menu-item:first-child {
+  border-radius: var(--radius-large) var(--radius-large) 0 0;
+}
+
 .ds-c-dropdown__menu > .ds-c-dropdown__menu-item:last-child {
   border-radius: 0 0 var(--radius-large) var(--radius-large);
 }
