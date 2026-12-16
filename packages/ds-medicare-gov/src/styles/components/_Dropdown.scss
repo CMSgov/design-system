@@ -17,7 +17,7 @@
 .ds-c-dropdown__menu-container {
   margin-block-start: var(--spacer-1);
   border: var(--text-input__border-width) solid var(--color-gray-lighter);
-  box-shadow: var(--dropdown__menu-box-shadow);
+  box-shadow: var(--dropdown-menu__box-shadow);
   border-radius: var(--radius-xl);
   clip-path: none;
   overflow: hidden;

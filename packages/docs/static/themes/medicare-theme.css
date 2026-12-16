@@ -444,7 +444,7 @@
 --drawer-footer__background-color: var(--color-info-lightest);
 --drawer__animation-timing: var(--animation-speed-2);
 --dropdown__background-color--highlighted: var(--color-primary-lighter);
---dropdown__menu-box-shadow: 0 8px 16px 0 #00000014;
+--dropdown-menu__box-shadow: 0 8px 16px 0 #00000014;
 --filter-chip__background-color: var(--color-primary-lighter);
 --filter-chip__background-color--active: var(--color-primary-darker);
 --filter-chip__background-color--hover: var(--color-primary-light);
