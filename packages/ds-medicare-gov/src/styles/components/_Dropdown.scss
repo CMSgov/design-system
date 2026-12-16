@@ -55,6 +55,10 @@
   border-radius: 0 0 var(--radius-large) var(--radius-large);
 }
 
+.ds-c-dropdown__menu-item-group-label {
+  padding: 16px 0 8px 8px;
+}
+
 .ds-c-dropdown__menu-item-group ul[role='group'] {
   padding-inline: var(--spacer-2);
 }
