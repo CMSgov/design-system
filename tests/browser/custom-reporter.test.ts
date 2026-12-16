@@ -100,3 +100,23 @@ test('does not report a failure when a test fails and then passes on retry', () 
   expect(report.summary).toEqual({ passed: 1, failed: 0, skipped: 0 });
   expect(report.failingTests).toEqual([]);
 });
+
+test('prints VRT-DIFF lines from test output and appends them to vrt-diff.tsv', () => {
+  const diffPath = path.resolve(__dirname, 'test-results/testing/vrt-diff.tsv');
+  fs.rmSync(diffPath, { force: true });
+  const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
+
+  const mockSuite = { title: 'Sample Suite', allTests: () => [] } as unknown as Suite;
+  const reporter = new MyReporter();
+  reporter.onBegin(mockConfig, mockSuite);
+
+  const diffLine = 'VRT-DIFF\tchromium\tSample Suite > Test 1\t0\t42\t';
+  reporter.onStdOut(`${diffLine}\n`);
+  reporter.onStdOut('unrelated output\n');
+
+  expect(logSpy).toHaveBeenCalledWith(diffLine);
+  expect(logSpy).not.toHaveBeenCalledWith('unrelated output');
+  expect(fs.readFileSync(diffPath, 'utf-8')).toBe(`${diffLine}\n`);
+
+  logSpy.mockRestore();
+});

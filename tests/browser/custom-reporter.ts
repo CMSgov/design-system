@@ -6,7 +6,7 @@ import type {
   TestCase,
   TestResult,
 } from '@playwright/test/reporter';
-import { writeFileSync, mkdirSync } from 'fs';
+import { appendFileSync, writeFileSync, mkdirSync } from 'fs';
 import path from 'path';
 
 function extractTestGroupFromConfigPath(configPath: string | undefined): string {
@@ -83,6 +83,18 @@ class MyReporter implements Reporter {
     console.log(
       `[${this.currentTestIndex}/${this.totalTests}] ${hierarchyPath} > ${test.title}: ${result.status}`
     );
+  }
+
+  // CMSDS-4750 spike: surfaces the pixel counts expectScreenshot logs, so they reach the
+  // Jenkins console and a per-group TSV.
+  onStdOut(chunk: string | Buffer) {
+    const diffPath = path.resolve(__dirname, `test-results/${this.testGroup}/vrt-diff.tsv`);
+    for (const line of chunk.toString().split('\n')) {
+      if (!line.startsWith('VRT-DIFF')) continue;
+      console.log(line);
+      mkdirSync(path.dirname(diffPath), { recursive: true });
+      appendFileSync(diffPath, `${line}\n`);
+    }
   }
 
   // Playwright calls onTestEnd once per attempt, so counting there counts a retried test
