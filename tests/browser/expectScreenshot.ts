@@ -18,7 +18,11 @@ export async function expectScreenshot(page: Page, filename: string, options: an
   } catch (error) {
     // CMSDS-4750 spike, measure-only: log the mismatch and let the test pass, so later CI
     // stages still run and retries don't triple the runtime. Any other error still fails.
-    const message = String((error as Error)?.message ?? error).replace(ANSI, '');
+    // The call log after the verdict holds intermediate stabilization frames, whose sizes and
+    // counts are not the final comparison.
+    const message = String((error as Error)?.message ?? error)
+      .replace(ANSI, '')
+      .split('\nCall log:')[0];
     const count = message.match(PIXEL_COUNT);
     const size = message.match(SIZE_MISMATCH);
     if (!count && !size) throw error;
