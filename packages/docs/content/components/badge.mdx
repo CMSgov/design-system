@@ -14,12 +14,19 @@ healthcare:
 medicare:
   figmaNodeId: 6-82
 ---
+import { Alert } from '@cmsgov/design-system';
 
 ## Examples
 
-<ThemeContent onlyThemes={['core', 'healthcare', 'cmsgov']}>
+<ThemeContent neverThemes={['medicare']}>
 ### Default
   <StorybookExample componentName="badge" storyId="components-badge--default" />
+</ThemeContent>
+
+<ThemeContent onlyThemes={['medicare']}>
+### Default & informational
+  <StorybookExample componentName="badge" storyId="components-badge--default" />
+  <Alert>In the Medicare theme, the default and informational Badge variants are visually identical. The `size` prop also has no effect on the Badge's appearance.</Alert>
 </ThemeContent>
 
 ### Alert
@@ -34,9 +41,13 @@ medicare:
 
 <StorybookExample componentName="badge" storyId="components-badge--success" />
 
+<ThemeContent neverThemes={['medicare']}>
 ### Informational
 
 <StorybookExample componentName="badge" storyId="components-badge--informational" />
+
+</ThemeContent>
+
 
 ## Guidance
 
