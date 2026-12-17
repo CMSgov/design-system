@@ -480,10 +480,12 @@
 
 // react-day-picker declares its variables on .rdp-root, so override them there
 .rdp-root {
-  --rdp-day-height: #{$spacer-5};
-  --rdp-day-width: #{$spacer-5};
-  --rdp-day_button-height: #{$spacer-5};
-  --rdp-day_button-width: #{$spacer-5};
+  --rdp-day-height: 44px;
+  --rdp-day-width: 44px;
+  --rdp-day_button-height: 44px;
+  --rdp-day_button-width: 44px;
+  --rdp-nav_button-height: 44px;
+  --rdp-nav_button-width: 44px;
   --rdp-accent-color: var(--color-primary);
   --rdp-accent-background-color: var(--day-picker-button__background-color--hover);
   /* Added this variable for consistency */
