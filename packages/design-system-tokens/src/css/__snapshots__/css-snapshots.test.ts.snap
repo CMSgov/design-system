@@ -336,6 +336,7 @@ exports[`CSS snapshots variables in cmsgov-theme.css match snapshot 1`] = `
 --drawer__animation-timing: var(--animation-speed-2);
 --drawer__background-color: var(--color-background);
 --drawer__border-color: var(--color-border);
+--dropdown__background-color--highlighted: var(--color-primary-lightest);
 --field-max-width--medium: 12rem;
 --field-max-width--small: 6rem;
 --field-max-width: 460px;
@@ -870,6 +871,7 @@ exports[`CSS snapshots variables in core-theme.css match snapshot 1`] = `
 --drawer__animation-timing: var(--animation-speed-2);
 --drawer__background-color: var(--color-background);
 --drawer__border-color: var(--color-border);
+--dropdown__background-color--highlighted: var(--color-primary-lightest);
 --field-max-width--medium: 12rem;
 --field-max-width--small: 6rem;
 --field-max-width: 460px;
@@ -1408,6 +1410,7 @@ exports[`CSS snapshots variables in healthcare-theme.css match snapshot 1`] = `
 --drawer__animation-timing: var(--animation-speed-2);
 --drawer__background-color: var(--color-background);
 --drawer__border-color: var(--color-border);
+--dropdown__background-color--highlighted: var(--color-primary-lightest);
 --field-max-width--medium: 12rem;
 --field-max-width--small: 6rem;
 --field-max-width: 460px;
@@ -1965,6 +1968,8 @@ exports[`CSS snapshots variables in medicare-theme.css match snapshot 1`] = `
 --drawer__animation-timing: var(--animation-speed-2);
 --drawer__background-color: var(--color-background);
 --drawer__border-color: var(--color-border);
+--dropdown-menu__box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.08);
+--dropdown__background-color--highlighted: var(--color-primary-lighter);
 --field-max-width--medium: 12rem;
 --field-max-width--small: 6rem;
 --field-max-width: 460px;

@@ -1271,6 +1271,11 @@
         "$value": "{animation.speed.2}"
       }
     },
+    "dropdown": {
+      "background-color--highlighted": {
+        "$value": "{theme.color.primary-lightest}"
+      }
+    },
     "filter-chip": {
       "background-color": {
         "$value": "{theme.color.primary-lightest}"
