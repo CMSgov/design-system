@@ -22,7 +22,7 @@ export interface FilterDialogProps {
    */
   className?: string;
   /**
-   * Text for the FilterDialog heading. Required because the `heading` will be focused on mount.
+   * Text for the FilterDialog heading. Required because the `heading` labels the dialog window.
    */
   heading: string | React.ReactNode;
   /**
