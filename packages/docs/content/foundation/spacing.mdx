@@ -56,7 +56,11 @@ If you need additional paddings and margins, use spacers to maintain the 8pt rhy
 - As a general rule, default to 16px (`--spacer-2`) above and below each component or content area.
 - Avoid spacing larger than `--spacer-7` either vertically or horizontally.
 - Avoid spacing smaller than `--spacer-half` either vertically or horizontally.
-- Use the existing [grid](/foundation/layout-grid/layout-grid/) to determine horizontal spacing between components. As a general rule, the system uses a 12-column grid with 16px(`--spacer-2`) gutters.
+- Use the existing [grid](/foundation/layout-grid/layout-grid/) to determine horizontal spacing between components. 
+As a general rule, the system uses a 12-column grid with 
+<ThemeContent neverThemes={['medicare']}> 32px(`--spacer-4`)</ThemeContent> 
+<ThemeContent onlyThemes={['medicare']}> 24px(`--spacer-3`)</ThemeContent> 
+gutters.
 
 
 | Variable        | Value | Example                                                      |
