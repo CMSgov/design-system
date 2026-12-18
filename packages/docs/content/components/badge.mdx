@@ -18,16 +18,9 @@ import { Alert } from '@cmsgov/design-system';
 
 ## Examples
 
-<ThemeContent neverThemes={['medicare']}>
 ### Default
-  <StorybookExample componentName="badge" storyId="components-badge--default" />
-</ThemeContent>
 
-<ThemeContent onlyThemes={['medicare']}>
-### Default & informational
   <StorybookExample componentName="badge" storyId="components-badge--default" />
-  <Alert>In the Medicare theme, the default and informational Badge variants are visually identical. The `size` prop also has no effect on the Badge's appearance.</Alert>
-</ThemeContent>
 
 ### Alert
 
@@ -41,11 +34,12 @@ import { Alert } from '@cmsgov/design-system';
 
 <StorybookExample componentName="badge" storyId="components-badge--success" />
 
-<ThemeContent neverThemes={['medicare']}>
 ### Informational
 
 <StorybookExample componentName="badge" storyId="components-badge--informational" />
 
+<ThemeContent onlyThemes={['medicare']}>
+  <Alert>In the Medicare theme, the default and informational Badge variants are visually identical. The `size` prop also has no effect on the Badge's appearance.</Alert>
 </ThemeContent>
 
 
