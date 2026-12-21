@@ -61,6 +61,75 @@ describe('Dialog', function () {
     expect((screen.getByRole('dialog') as HTMLDialogElement).open).toBe(true);
   });
 
+  describe('accessible name', () => {
+    it('does not set aria-labelledby when there is no heading', () => {
+      renderDialog({ heading: undefined });
+      expect(screen.getByRole('dialog')).not.toHaveAttribute('aria-labelledby');
+    });
+
+    it('is named by a consumer aria-label when there is no heading', () => {
+      renderDialog({ heading: undefined, 'aria-label': 'Custom name' });
+      expect(screen.getByRole('dialog', { name: 'Custom name' })).toBeInTheDocument();
+    });
+
+    it('is named by a consumer aria-labelledby when there is no heading', () => {
+      render(
+        <>
+          <span id="consumer-name">Consumer name</span>
+          <Dialog {...defaultProps} heading={undefined} aria-labelledby="consumer-name" />
+        </>
+      );
+      expect(screen.getByRole('dialog', { name: 'Consumer name' })).toBeInTheDocument();
+    });
+
+    it('is named by the heading even when a consumer aria-labelledby is given', () => {
+      render(
+        <>
+          <span id="consumer-name">Consumer name</span>
+          <Dialog {...defaultProps} aria-labelledby="consumer-name" />
+        </>
+      );
+      expect(screen.getByRole('dialog', { name: 'dialog heading' })).toBeInTheDocument();
+    });
+
+    it('is named by the heading', () => {
+      renderDialog();
+      expect(screen.getByRole('dialog', { name: 'dialog heading' })).toBeInTheDocument();
+    });
+
+    describe('development error', () => {
+      const noNameError = expect.stringContaining('Dialog has no accessible name');
+
+      beforeEach(() => {
+        jest.spyOn(console, 'error').mockImplementation(() => {});
+      });
+
+      afterEach(() => {
+        (console.error as jest.Mock).mockRestore();
+      });
+
+      it('logs an error when there is no heading, aria-label or aria-labelledby', () => {
+        renderDialog({ heading: undefined });
+        expect(console.error).toHaveBeenCalledWith(noNameError);
+      });
+
+      it('does not log the error when there is a heading', () => {
+        renderDialog();
+        expect(console.error).not.toHaveBeenCalledWith(noNameError);
+      });
+
+      it('does not log the error when there is an aria-label', () => {
+        renderDialog({ heading: undefined, 'aria-label': 'Custom name' });
+        expect(console.error).not.toHaveBeenCalledWith(noNameError);
+      });
+
+      it('does not log the error when there is an aria-labelledby', () => {
+        renderDialog({ heading: undefined, 'aria-labelledby': 'consumer-name' });
+        expect(console.error).not.toHaveBeenCalledWith(noNameError);
+      });
+    });
+  });
+
   describe('Analytics event tracking', () => {
     let tealiumMock;
     const defaultEvent = {
