@@ -7,7 +7,6 @@ exports[`MedicaregovThirdPartyExternalLink MedicaregovThirdPartyExternalLink dia
   id="dialog--4"
   open=""
   role="dialog"
-  tabindex="-1"
 >
   <div
     class="ds-c-dialog__window"

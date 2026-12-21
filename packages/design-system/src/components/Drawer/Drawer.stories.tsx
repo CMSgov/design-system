@@ -153,7 +153,7 @@ export const BackdropClickExits: Story = {
           variation="ghost"
           onClick={showDrawer}
         >
-          Click to open drawer
+          Click to toggle drawer
         </Button>
       </>
     );

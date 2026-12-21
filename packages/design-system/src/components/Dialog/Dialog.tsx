@@ -1,4 +1,4 @@
-import { useEffect, useRef, DialogHTMLAttributes } from 'react';
+import { useRef, DialogHTMLAttributes } from 'react';
 import type * as React from 'react';
 import CloseButton from '../CloseButton/CloseButton';
 import NativeDialog from '../NativeDialog/NativeDialog';
@@ -108,11 +108,6 @@ export const Dialog = (props: DialogProps) => {
   const actionsClassNames = classNames('ds-c-dialog__actions', actionsClassName);
 
   const containerRef = useRef<HTMLDivElement>(null);
-
-  // Set initial focus
-  useEffect(() => {
-    containerRef.current?.focus();
-  }, [containerRef]);
 
   useBodyScrollPrevention(modalProps.isOpen ?? true);
 

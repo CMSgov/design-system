@@ -35,7 +35,6 @@ exports[`DS Modal Dialog accepts an alert attribute 1`] = `
   id="static-id"
   open=""
   role="dialog"
-  tabindex="-1"
 >
   <div
     class="ds-c-dialog__window"
@@ -94,7 +93,6 @@ exports[`DS Modal Dialog applies classes to the header 1`] = `
   id="static-id"
   open=""
   role="dialog"
-  tabindex="-1"
 >
   <div
     class="ds-c-dialog__window"
@@ -153,7 +151,6 @@ exports[`DS Modal Dialog renders slot content to actions 1`] = `
   id="static-id"
   open=""
   role="dialog"
-  tabindex="-1"
 >
   <div
     class="ds-c-dialog__window"
@@ -219,7 +216,6 @@ exports[`DS Modal Dialog renders slot content to heading 1`] = `
   id="static-id"
   open=""
   role="dialog"
-  tabindex="-1"
 >
   <div
     class="ds-c-dialog__window"
@@ -280,7 +276,6 @@ exports[`DS Modal Dialog renders with additional classNames and size 1`] = `
   id="static-id"
   open=""
   role="dialog"
-  tabindex="-1"
 >
   <div
     class="ds-c-dialog__window"
