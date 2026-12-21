@@ -119,7 +119,7 @@ export const Dialog = (props: DialogProps) => {
       {...modalProps}
       id={rootId}
       boundingBoxRef={containerRef}
-      aria-labelledby={headingId}
+      aria-labelledby={heading ? headingId : modalProps['aria-labelledby']}
     >
       <div className="ds-c-dialog__window" ref={containerRef}>
         <div className={headerClassNames}>

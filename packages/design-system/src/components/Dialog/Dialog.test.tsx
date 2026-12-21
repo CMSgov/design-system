@@ -61,6 +61,43 @@ describe('Dialog', function () {
     expect((screen.getByRole('dialog') as HTMLDialogElement).open).toBe(true);
   });
 
+  describe('accessible name', () => {
+    it('does not set aria-labelledby when there is no heading', () => {
+      renderDialog({ heading: undefined });
+      expect(screen.getByRole('dialog')).not.toHaveAttribute('aria-labelledby');
+    });
+
+    it('is named by a consumer aria-label when there is no heading', () => {
+      renderDialog({ heading: undefined, 'aria-label': 'Custom name' });
+      expect(screen.getByRole('dialog', { name: 'Custom name' })).toBeInTheDocument();
+    });
+
+    it('is named by a consumer aria-labelledby when there is no heading', () => {
+      render(
+        <>
+          <span id="consumer-name">Consumer name</span>
+          <Dialog {...defaultProps} heading={undefined} aria-labelledby="consumer-name" />
+        </>
+      );
+      expect(screen.getByRole('dialog', { name: 'Consumer name' })).toBeInTheDocument();
+    });
+
+    it('is named by the heading even when a consumer aria-labelledby is given', () => {
+      render(
+        <>
+          <span id="consumer-name">Consumer name</span>
+          <Dialog {...defaultProps} aria-labelledby="consumer-name" />
+        </>
+      );
+      expect(screen.getByRole('dialog', { name: 'dialog heading' })).toBeInTheDocument();
+    });
+
+    it('is named by the heading', () => {
+      renderDialog();
+      expect(screen.getByRole('dialog', { name: 'dialog heading' })).toBeInTheDocument();
+    });
+  });
+
   describe('Analytics event tracking', () => {
     let tealiumMock;
     const defaultEvent = {
