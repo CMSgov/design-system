@@ -44,6 +44,12 @@ export function CustomDayPicker({
       }
       captionLayout="dropdown"
       formatters={{ formatMonthDropdown }}
+      labels={{
+        labelPrevious: () => t('singleInputDateField.labelPrevious'),
+        labelNext: () => t('singleInputDateField.labelNext'),
+        labelMonthDropdown: () => t('singleInputDateField.labelMonthDropdown'),
+        labelYearDropdown: () => t('singleInputDateField.labelYearDropdown'),
+      }}
     />
   );
 }

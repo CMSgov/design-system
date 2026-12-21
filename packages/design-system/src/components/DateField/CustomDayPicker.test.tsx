@@ -68,7 +68,7 @@ describe('CustomDayPicker', function () {
   it('shows short month names in the month select in Spanish', () => {
     setLanguage('es');
     renderCustomDayPicker();
-    expect(screen.getByRole('combobox', { name: /month/i })).toHaveDisplayValue('ene');
+    expect(screen.getByRole('combobox', { name: 'Mes' })).toHaveDisplayValue('ene');
   });
 
   describe('formatMonthDropdown', () => {

@@ -1,0 +1,69 @@
+.ds-c-dropdown__button.ds-c-field {
+  // In Medicare, the gap between the button and the expanded menu leaves
+  // the button's bottom edge visible. Use the text field's focused or
+  // error border on all four sides while the menu is open.
+  &[aria-expanded='true'] {
+    &:not(.ds-c-field--error) {
+      border: var(--text-input__border-width--focused) solid
+        var(--text-input__border-color--focused);
+    }
+
+    &.ds-c-field--error {
+      border: var(--text-input__border-width--error) solid var(--text-input__border-color--error);
+    }
+  }
+}
+
+.ds-c-dropdown__menu-container {
+  margin-block-start: var(--spacer-1);
+  border: var(--text-input__border-width) solid var(--color-gray-lighter);
+  box-shadow: var(--dropdown-menu__box-shadow);
+  border-radius: var(--radius-xl);
+  clip-path: none;
+  overflow: hidden;
+}
+
+.ds-c-dropdown__menu {
+  box-sizing: border-box;
+  padding: var(--spacer-1) var(--spacer-1-plus-half);
+}
+
+.ds-c-dropdown__menu-item {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--spacer-2) var(--spacer-1);
+  border-block-end: 1px solid var(--color-gray-light);
+}
+
+.ds-c-dropdown__menu-item--highlighted,
+.ds-c-dropdown__menu-item--selected,
+.ds-c-dropdown__menu-item:has(+ .ds-c-dropdown__menu-item--selected) {
+  border-block-end-color: var(--color-primary);
+}
+
+.ds-c-dropdown__menu > .ds-c-dropdown__menu-item,
+.ds-c-dropdown__menu-item-group ul[role='group'] > .ds-c-dropdown__menu-item {
+  &:first-child {
+    border-start-start-radius: var(--radius-large);
+    border-start-end-radius: var(--radius-large);
+  }
+
+  &:last-child {
+    background-clip: border-box;
+    border-block-end-color: transparent;
+    border-end-start-radius: var(--radius-large);
+    border-end-end-radius: var(--radius-large);
+  }
+}
+
+.ds-c-dropdown__menu-item-group-label {
+  padding: 16px 0 8px 8px;
+}
+
+.ds-c-dropdown__menu-item-group ul[role='group'] {
+  padding-inline: var(--spacer-2);
+}
+
+.ds-c-dropdown__menu-item-group .ds-c-dropdown__menu-item {
+  padding-inline: var(--spacer-1);
+}

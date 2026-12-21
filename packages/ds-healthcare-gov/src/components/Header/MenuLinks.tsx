@@ -21,9 +21,7 @@ const MenuLinks = (props: MenuLinksProps) => (
         (link as DefaultLink).identifier === LinkIdentifier.LOGIN ||
         (link as DefaultLink).identifier === LinkIdentifier.LOGOUT;
       function onClick(event: MouseEvent<HTMLAnchorElement>) {
-        // TODO: send the link's rendered text with https://jira.cms.gov/browse/CMSDS-4659.
-        // link.label is a ReactNode, so .toString() sends an element label as "[object Object]".
-        sendHeaderEvent(link.label?.toString() ?? '', link.href);
+        sendHeaderEvent(event.currentTarget.textContent ?? '', link.href);
         if (link.onClick) {
           return link.onClick(event);
         }

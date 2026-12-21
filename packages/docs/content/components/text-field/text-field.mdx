@@ -58,6 +58,8 @@ import { Alert } from '@cmsgov/design-system';
 ### Display & behavior
 
 - Place the label above the field. Place hint text between the label and the field.
+- Place the error message directly above or below the field, depending on the current theme defaults.
+  - To override the theme default for a single field, use the `errorPlacement` prop (React/Preact) or the `error-placement` attribute (web components). See [Global config](/components/config/#error-placement) to change the default for your whole application.
 - Single-line fields can include a button to the right of the field, such as "Add."
 - Multiline fields show a resize handle in the bottom-right corner. If the field includes a button, the button aligns to the top right.
 
@@ -119,7 +121,7 @@ The following CSS variables can be overridden to customize Input/Form components
 
 ## Related patterns
 
-- [Date field](/components/date-field/)
+- [Date field](/components/date-field/single-input-date-field/)
 
 ## Learn more
 

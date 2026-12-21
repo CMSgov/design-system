@@ -178,6 +178,10 @@ describe('SingleInputDateField', function () {
   });
 
   describe('with picker', function () {
+    afterEach(() => {
+      i18n.setLanguage('en');
+    });
+
     const defaultPickerProps = {
       label: 'What day did you move?',
       hint: 'This date should be within the past 60 days in order to qualify',
@@ -255,6 +259,53 @@ describe('SingleInputDateField', function () {
       expect(monthSelect).toHaveDisplayValue(/ene/i);
 
       getLocaleSpy.mockRestore();
+    });
+
+    it('labels the picker navigation and dropdowns in Spanish', async () => {
+      i18n.setLanguage('es');
+
+      const { user } = renderPicker();
+
+      await user.click(screen.getByRole('button'));
+
+      const dialog = within(screen.getByRole('dialog'));
+      expect(dialog.getByRole('button', { name: 'Ir al mes anterior' })).toBeInTheDocument();
+      expect(dialog.getByRole('button', { name: 'Ir al próximo mes' })).toBeInTheDocument();
+      expect(dialog.getByRole('combobox', { name: 'Mes' })).toBeInTheDocument();
+      expect(dialog.getByRole('combobox', { name: 'Año' })).toBeInTheDocument();
+    });
+
+    it('names the calendar button for its state in Spanish', async () => {
+      i18n.setLanguage('es');
+
+      const { user } = renderPicker();
+
+      const openButton = screen.getByRole('button', {
+        name: 'Abrir el cuadro para seleccionar el calendario',
+      });
+      await user.click(openButton);
+
+      expect(
+        screen.getByRole('button', { name: 'Cerrar el cuadro para seleccionar el calendario' })
+      ).toBeInTheDocument();
+    });
+
+    it('labels the picker navigation and dropdowns in English', async () => {
+      const { user } = renderPicker();
+
+      await user.click(screen.getByRole('button'));
+
+      const dialog = within(screen.getByRole('dialog'));
+      expect(dialog.getByRole('button', { name: 'Go to previous month' })).toBeInTheDocument();
+      expect(dialog.getByRole('button', { name: 'Go to next month' })).toBeInTheDocument();
+      expect(dialog.getByRole('combobox', { name: 'Month:' })).toHaveAttribute(
+        'aria-label',
+        'Month: '
+      );
+      expect(dialog.getByRole('combobox', { name: 'Year:' })).toHaveAttribute(
+        'aria-label',
+        'Year: '
+      );
     });
 
     it('generates ids when no id is provided', () => {
