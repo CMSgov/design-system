@@ -15,6 +15,7 @@ import columnsImg from '../../../src/images/columns.png';
 import gridMarginsImg from '../../../src/images/grid-margins.png';
 import guttersImg from '../../../src/images/gutters.png';
 import layoutRegionsImg from '../../../src/images/layout-regions.png';
+import { Alert } from '@cmsgov/design-system';
 
 Use the layout grid for organizing space, text, images, and other elements used in design. Following a grid while designing user interfaces (UI) provides consistent design across various screen sizes.
 
@@ -42,10 +43,15 @@ The design system utilizes a responsive 12-column layout grid.
         src={guttersImg}
         class="ds-u-border--1"
       />
-      <span class="ds-u-font-size--sm">
-        Gutters are the gaps between columns. Gutter widths are a fixed value of 16px (
-        <code>--spacer-2</code>).
-      </span>
+    <span class="ds-u-font-size--sm">
+      Gutters are the gaps between columns.
+      <ThemeContent onlyThemes={['medicare']}>
+        Gutter widths are a fixed value of 24px (<code>--spacer-3</code>).
+      </ThemeContent>
+      <ThemeContent neverThemes={['medicare']}>
+        Gutter widths are a fixed value of 32px (<code>--spacer-4</code>).
+      </ThemeContent>
+    </span>
     </div>
   </div>
   <div class="ds-l-row">
@@ -57,9 +63,15 @@ The design system utilizes a responsive 12-column layout grid.
         class="ds-u-border--1"
       />
       <span class="ds-u-font-size--sm">
-        Gutter margins are the outer margins of the grid. From 0-543px the grid margins are 16px (
-        <code>--spacer-2</code>) from 544px (small breakpoint) and up the grid margins are 32px (
-        <code>--spacer-4</code>).
+        Gutter margins are the outer margins of the grid.
+        <ThemeContent neverThemes={['medicare']}>
+          - From 0-543px, the grid margins are 16px (<code>--spacer-2</code>).
+          - From 544px (small breakpoint) and up, the grid margins are 32px (<code>--spacer-4</code>).
+        </ThemeContent>
+        <ThemeContent onlyThemes={['medicare']}>
+          - From 0-543px, the grid margins are 12px (<code>--spacer-1-plus-half</code>).
+          - From 544px (small breakpoint) and up, the grid margins are 24px (<code>--spacer-3</code>).
+        </ThemeContent>
       </span>
     </div>
     <div class="ds-l-col--6 ds-u-margin-bottom--2">
@@ -276,7 +288,13 @@ In the example below, the cells span:
 The following Sass variables are available in the `dist/scss` folder:
 
 - `$grid-columns`
-- `$grid-gutter-width`
+- `$theme-grid-gutter-width`
+
+Use `$theme-grid-gutter-width` instead of the system-level `$grid-gutter-width`, which is still available.
+
+<ThemeContent onlyThemes={['medicare']}>
+  <Alert variation="warn">Using `$grid-gutter-width` will result in incorrect gutter widths for the Medicare theme.</Alert>
+</ThemeContent>
 
 ## Learn more
 

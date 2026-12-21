@@ -15,8 +15,8 @@
 
 .ds-c-dialog__window {
   background-color: var(--dialog__background-color);
-  border: none;
-  box-shadow: 2px 2px 4px;
+  border: var(--dialog__border);
+  box-shadow: var(--dialog__box-shadow);
   box-sizing: border-box;
   color: var(--color-base); // Needed to override user-agent styles `canvasText`
   display: block;

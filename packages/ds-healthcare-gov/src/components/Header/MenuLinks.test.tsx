@@ -51,5 +51,28 @@ describe('MenuLinks', function () {
       expect(mock).toHaveBeenCalledWith(expect.objectContaining({ text: '' }));
       expect(onClick).toHaveBeenCalled();
     });
+
+    it('sends the full link text when a nested element in a MenuLinks label is clicked', async () => {
+      const user = userEvent.setup();
+
+      render(
+        <MenuLinks
+          links={[
+            {
+              href: 'https://www.zombo.com',
+              label: (
+                <span>
+                  Get <strong>coverage</strong>
+                </span>
+              ),
+            },
+          ]}
+        />
+      );
+
+      await user.click(screen.getByText('coverage'));
+
+      expect(mock).toHaveBeenCalledWith(expect.objectContaining({ text: 'Get coverage' }));
+    });
   });
 });
