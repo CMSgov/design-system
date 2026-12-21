@@ -96,6 +96,38 @@ describe('Dialog', function () {
       renderDialog();
       expect(screen.getByRole('dialog', { name: 'dialog heading' })).toBeInTheDocument();
     });
+
+    describe('development error', () => {
+      const noNameError = expect.stringContaining('Dialog has no accessible name');
+
+      beforeEach(() => {
+        jest.spyOn(console, 'error').mockImplementation(() => {});
+      });
+
+      afterEach(() => {
+        (console.error as jest.Mock).mockRestore();
+      });
+
+      it('logs an error when there is no heading, aria-label or aria-labelledby', () => {
+        renderDialog({ heading: undefined });
+        expect(console.error).toHaveBeenCalledWith(noNameError);
+      });
+
+      it('does not log the error when there is a heading', () => {
+        renderDialog();
+        expect(console.error).not.toHaveBeenCalledWith(noNameError);
+      });
+
+      it('does not log the error when there is an aria-label', () => {
+        renderDialog({ heading: undefined, 'aria-label': 'Custom name' });
+        expect(console.error).not.toHaveBeenCalledWith(noNameError);
+      });
+
+      it('does not log the error when there is an aria-labelledby', () => {
+        renderDialog({ heading: undefined, 'aria-labelledby': 'consumer-name' });
+        expect(console.error).not.toHaveBeenCalledWith(noNameError);
+      });
+    });
   });
 
   describe('Analytics event tracking', () => {

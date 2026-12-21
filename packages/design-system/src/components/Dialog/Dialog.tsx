@@ -111,6 +111,14 @@ export const Dialog = (props: DialogProps) => {
 
   useBodyScrollPrevention(modalProps.isOpen ?? true);
 
+  if (process.env.NODE_ENV !== 'production') {
+    if (!heading && !modalProps['aria-label'] && !modalProps['aria-labelledby']) {
+      console.error(
+        'Dialog has no accessible name. Pass a `heading` prop (preferred), or `aria-label` / `aria-labelledby` to the Dialog component.'
+      );
+    }
+  }
+
   return (
     <NativeDialog
       className={dialogClassNames}
