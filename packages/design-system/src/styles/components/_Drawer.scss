@@ -99,7 +99,8 @@
   align-self: flex-start;
 }
 
-// This element is focusable via a tabindex attribute.
+// The heading has no tabindex, so this only applies if a consumer adds one
+// (for example, through `headingRef`).
 .ds-c-drawer__header-heading:focus {
   @include mixins.focus-styles;
 }

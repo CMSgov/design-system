@@ -1,4 +1,4 @@
-import { useEffect, useRef, DialogHTMLAttributes } from 'react';
+import { useRef, DialogHTMLAttributes } from 'react';
 import type * as React from 'react';
 import CloseButton from '../CloseButton/CloseButton';
 import NativeDialog from '../NativeDialog/NativeDialog';
@@ -109,12 +109,15 @@ export const Dialog = (props: DialogProps) => {
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Set initial focus
-  useEffect(() => {
-    containerRef.current?.focus();
-  }, [containerRef]);
-
   useBodyScrollPrevention(modalProps.isOpen ?? true);
+
+  if (process.env.NODE_ENV !== 'production') {
+    if (!heading && !modalProps['aria-label'] && !modalProps['aria-labelledby']) {
+      console.error(
+        'Dialog has no accessible name. Pass a `heading` prop (preferred), or `aria-label` / `aria-labelledby` to the Dialog component.'
+      );
+    }
+  }
 
   return (
     <NativeDialog
@@ -124,7 +127,7 @@ export const Dialog = (props: DialogProps) => {
       {...modalProps}
       id={rootId}
       boundingBoxRef={containerRef}
-      aria-labelledby={headingId}
+      aria-labelledby={heading ? headingId : modalProps['aria-labelledby']}
     >
       <div className="ds-c-dialog__window" ref={containerRef}>
         <div className={headerClassNames}>
