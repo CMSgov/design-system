@@ -72,7 +72,8 @@ const meta: Meta = {
       control: 'boolean',
     },
     heading: {
-      description: 'Text for the Drawer heading. Required as the heading will be focused on mount.',
+      description:
+        'Text for the Drawer heading. Required because the heading gives the drawer its accessible name.',
       control: 'text',
     },
     'heading-id': {

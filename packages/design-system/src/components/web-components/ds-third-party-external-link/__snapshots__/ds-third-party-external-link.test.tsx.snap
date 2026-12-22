@@ -35,7 +35,6 @@ exports[`ThirdPartyExternalLink ThirdPartyExternalLink dialog renders external l
   id="dialog--8"
   open=""
   role="dialog"
-  tabindex="-1"
 >
   <div
     class="ds-c-dialog__window"
@@ -138,7 +137,6 @@ exports[`ThirdPartyExternalLink should render ThirdPartyExternalLink 1`] = `
       class="ds-c-dialog"
       id="dialog--2"
       role="dialog"
-      tabindex="-1"
     >
       <div
         class="ds-c-dialog__window"

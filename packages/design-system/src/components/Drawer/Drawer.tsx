@@ -35,7 +35,7 @@ export interface DrawerProps {
    */
   hasFocusTrap?: boolean;
   /**
-   * Text for the Drawer heading. Required because the `heading` will be focused on mount.
+   * Text for the Drawer heading. Required because the `heading` gives the drawer its accessible name.
    */
   heading: React.ReactNode;
   /**

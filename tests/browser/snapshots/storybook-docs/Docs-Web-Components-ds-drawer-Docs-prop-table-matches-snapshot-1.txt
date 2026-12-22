@@ -46,7 +46,7 @@
   ],
   [
     "heading",
-    "Text for the Drawer heading. Required as the heading will be focused on mount.",
+    "Text for the Drawer heading. Required because the heading gives the drawer its accessible name.",
     "string"
   ],
   [
