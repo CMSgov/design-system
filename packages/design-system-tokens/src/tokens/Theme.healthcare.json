@@ -1407,6 +1407,30 @@
         }
       }
     },
+    "note-box": {
+      "border-radius": {
+        "$value": "{radius.default}"
+      },
+      "border-color--bordered": {
+        "$value": "{theme.color.border-dark}"
+      },
+      "heading": {
+        "letter-spacing": {
+          "$value": "0px",
+          "$type": "dimension"
+        },
+        "margin-bottom": {
+          "$value": "{spacer.half}"
+        }
+      }
+    },
+    "note-box-quotation": {
+      "caption": {
+        "margin-block-start": {
+          "$value": "{spacer.2}"
+        }
+      }
+    },
     "pagination": {
       "link": {
         "color": {

@@ -13,7 +13,7 @@
   padding: $spacer-2;
   background-color: var(--color-gray-lightest);
   color: var(--color-base);
-  border-radius: var(--radius-default);
+  border-radius: var(--note-box__border-radius);
   border: 1px solid var(--color-transparent);
 
   @include note-box-high-contrast-mode-remove-color;
@@ -24,11 +24,12 @@
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   line-height: var(--font-line-height-heading);
-  margin-block: 0 $spacer-half;
+  letter-spacing: var(--note-box-heading__letter-spacing);
+  margin-block: 0 var(--note-box-heading__margin-bottom);
 }
 
 .ds-c-note-box--bordered {
-  border: 1px solid var(--color-border-dark);
+  border: 1px solid var(--note-box__border-color--bordered);
   background-color: var(--color-background);
 
   @media (forced-colors: active) {
@@ -55,7 +56,7 @@
 }
 
 .ds-c-note-box-quotation--caption {
-  margin-block-start: $spacer-half;
+  margin-block-start: var(--note-box-quotation-caption__margin-block-start);
   font-weight: var(--font-weight-semibold);
 }
 

@@ -431,6 +431,11 @@ exports[`CSS snapshots variables in cmsgov-theme.css match snapshot 1`] = `
 --media-width-sm: 544px;
 --media-width-xl: 1280px;
 --media-width-xs: 0px;
+--note-box-heading__letter-spacing: 0px;
+--note-box-heading__margin-bottom: var(--spacer-half);
+--note-box-quotation-caption__margin-block-start: var(--spacer-2);
+--note-box__border-color--bordered: var(--color-border-dark);
+--note-box__border-radius: var(--radius-default);
 --pagination-current-page__color: var(--color-base);
 --pagination-link__color--active: var(--color-primary-darkest);
 --pagination-link__color--disabled: var(--color-gray-lighter);
@@ -966,6 +971,11 @@ exports[`CSS snapshots variables in core-theme.css match snapshot 1`] = `
 --media-width-sm: 544px;
 --media-width-xl: 1280px;
 --media-width-xs: 0px;
+--note-box-heading__letter-spacing: 0px;
+--note-box-heading__margin-bottom: var(--spacer-half);
+--note-box-quotation-caption__margin-block-start: var(--spacer-2);
+--note-box__border-color--bordered: var(--color-border-dark);
+--note-box__border-radius: var(--radius-default);
 --pagination-current-page__color: var(--color-base);
 --pagination-link__color--active: var(--color-primary-darkest);
 --pagination-link__color--disabled: var(--color-gray-lighter);
@@ -1504,6 +1514,11 @@ exports[`CSS snapshots variables in healthcare-theme.css match snapshot 1`] = `
 --media-width-sm: 544px;
 --media-width-xl: 1280px;
 --media-width-xs: 0px;
+--note-box-heading__letter-spacing: 0px;
+--note-box-heading__margin-bottom: var(--spacer-half);
+--note-box-quotation-caption__margin-block-start: var(--spacer-2);
+--note-box__border-color--bordered: var(--color-border-dark);
+--note-box__border-radius: var(--radius-default);
 --pagination-current-page__color: var(--color-base);
 --pagination-link__color--active: var(--color-primary-darkest);
 --pagination-link__color--disabled: var(--color-gray-lighter);
@@ -2068,6 +2083,11 @@ exports[`CSS snapshots variables in medicare-theme.css match snapshot 1`] = `
 --media-width-sm: 544px;
 --media-width-xl: 1280px;
 --media-width-xs: 0px;
+--note-box-heading__letter-spacing: var(--font-letter-spacing-md);
+--note-box-heading__margin-bottom: var(--spacer-1);
+--note-box-quotation-caption__margin-block-start: var(--spacer-2);
+--note-box__border-color--bordered: var(--color-base);
+--note-box__border-radius: var(--radius-xl);
 --pagination-current-page__color: var(--color-base);
 --pagination-link__color--active: var(--color-primary-darkest);
 --pagination-link__color--disabled: var(--color-gray-lighter);

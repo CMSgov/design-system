@@ -1517,6 +1517,29 @@
         }
       }
     },
+    "note-box": {
+      "border-radius": {
+        "$value": "{radius.xl}"
+      },
+      "border-color--bordered": {
+        "$value": "{theme.color.base}"
+      },
+      "heading": {
+        "letter-spacing": {
+          "$value": "{theme.font.letter-spacing.md}"
+        },
+        "margin-bottom": {
+          "$value": "{spacer.1}"
+        }
+      }
+    },
+    "note-box-quotation": {
+      "caption": {
+        "margin-block-start": {
+          "$value": "{spacer.2}"
+        }
+      }
+    },
     "pagination": {
       "link": {
         "color": {

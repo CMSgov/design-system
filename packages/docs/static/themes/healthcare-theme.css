@@ -455,6 +455,11 @@
 --link-inverse__color--hover: var(--color-muted-inverse);
 --link-inverse__color--visited: var(--color-muted-inverse);
 --link-inverse__color: var(--color-base-inverse);
+--note-box__border-radius: var(--radius-default);
+--note-box__border-color--bordered: var(--color-border-dark);
+--note-box-heading__letter-spacing: 0px;
+--note-box-heading__margin-bottom: var(--spacer-half);
+--note-box-quotation-caption__margin-block-start: var(--spacer-2);
 --pagination-link__color: var(--color-primary);
 --pagination-link__color--hover: var(--color-primary-darker);
 --pagination-link__color--active: var(--color-primary-darkest);
