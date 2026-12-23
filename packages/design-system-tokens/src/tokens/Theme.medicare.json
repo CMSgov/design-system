@@ -1548,6 +1548,10 @@
         "$value": "0px",
         "$type": "dimension"
       },
+      "icon-size": {
+        "$value": "1.5rem",
+        "$type": "dimension"
+      },
       "caption": {
         "margin-block-start": {
           "$value": "{spacer.2}"

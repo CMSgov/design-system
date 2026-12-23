@@ -39,8 +39,7 @@ const NoteBoxQuotation: FunctionComponent<NoteBoxQuotationProps> = (
     if (citation) {
       return (
         <cite className="ds-c-note-box-quotation--citation">
-          {`\u2014`}
-          {citation}
+          {`\u2014`} {citation}
         </cite>
       );
     }

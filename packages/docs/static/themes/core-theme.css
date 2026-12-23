@@ -460,6 +460,7 @@
 --note-box-quotation__margin-inline-start: var(--spacer-2);
 --note-box-quotation__margin-inline-end: var(--spacer-2);
 --note-box-quotation__margin-block-end: var(--spacer-2);
+--note-box-quotation__icon-size: 1.5em;
 --note-box-quotation-caption__margin-block-start: var(--spacer-half);
 --note-box-quotation-caption__line-height: var(--font-line-height-base);
 --note-box-quotation-caption__letter-spacing: 0px;

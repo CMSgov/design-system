@@ -437,6 +437,7 @@ exports[`CSS snapshots variables in cmsgov-theme.css match snapshot 1`] = `
 --note-box-quotation-caption__letter-spacing: 0px;
 --note-box-quotation-caption__line-height: var(--font-line-height-base);
 --note-box-quotation-caption__margin-block-start: var(--spacer-half);
+--note-box-quotation__icon-size: 1.5em;
 --note-box-quotation__margin-block-end: var(--spacer-2);
 --note-box-quotation__margin-block-start: var(--spacer-2);
 --note-box-quotation__margin-inline-end: var(--spacer-2);
@@ -984,6 +985,7 @@ exports[`CSS snapshots variables in core-theme.css match snapshot 1`] = `
 --note-box-quotation-caption__letter-spacing: 0px;
 --note-box-quotation-caption__line-height: var(--font-line-height-base);
 --note-box-quotation-caption__margin-block-start: var(--spacer-half);
+--note-box-quotation__icon-size: 1.5em;
 --note-box-quotation__margin-block-end: var(--spacer-2);
 --note-box-quotation__margin-block-start: var(--spacer-2);
 --note-box-quotation__margin-inline-end: var(--spacer-2);
@@ -1534,6 +1536,7 @@ exports[`CSS snapshots variables in healthcare-theme.css match snapshot 1`] = `
 --note-box-quotation-caption__letter-spacing: 0px;
 --note-box-quotation-caption__line-height: var(--font-line-height-base);
 --note-box-quotation-caption__margin-block-start: var(--spacer-half);
+--note-box-quotation__icon-size: 1.5em;
 --note-box-quotation__margin-block-end: var(--spacer-2);
 --note-box-quotation__margin-block-start: var(--spacer-2);
 --note-box-quotation__margin-inline-end: var(--spacer-2);
@@ -2110,6 +2113,7 @@ exports[`CSS snapshots variables in medicare-theme.css match snapshot 1`] = `
 --note-box-quotation-caption__letter-spacing: var(--font-letter-spacing-md);
 --note-box-quotation-caption__line-height: var(--font-line-height-heading);
 --note-box-quotation-caption__margin-block-start: var(--spacer-2);
+--note-box-quotation__icon-size: 1.5rem;
 --note-box-quotation__margin-block-end: 0px;
 --note-box-quotation__margin-block-start: var(--spacer-2);
 --note-box-quotation__margin-inline-end: 0px;

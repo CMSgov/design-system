@@ -68,3 +68,9 @@
 .ds-c-note-box-quotation--citation {
   font-style: normal;
 }
+
+// Sized here, not on the icon, so the quote icon keeps its default size outside a NoteBox
+.ds-c-note-box .ds-c-icon--left-quote {
+  width: var(--note-box-quotation__icon-size);
+  height: var(--note-box-quotation__icon-size);
+}
