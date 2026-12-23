@@ -48,7 +48,10 @@
 }
 
 .ds-c-note-box-quotation {
-  margin: $spacer-2;
+  margin-block: var(--note-box-quotation__margin-block-start)
+    var(--note-box-quotation__margin-block-end);
+  margin-inline: var(--note-box-quotation__margin-inline-start)
+    var(--note-box-quotation__margin-inline-end);
 }
 
 .ds-c-note-box-quotation--blockquote {
@@ -57,7 +60,9 @@
 
 .ds-c-note-box-quotation--caption {
   margin-block-start: var(--note-box-quotation-caption__margin-block-start);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--note-box-quotation-caption__font-weight);
+  line-height: var(--note-box-quotation-caption__line-height);
+  letter-spacing: var(--note-box-quotation-caption__letter-spacing);
 }
 
 .ds-c-note-box-quotation--citation {

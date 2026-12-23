@@ -1534,9 +1534,32 @@
       }
     },
     "note-box-quotation": {
+      "margin-block-start": {
+        "$value": "{spacer.2}"
+      },
+      "margin-inline-start": {
+        "$value": "{spacer.2}"
+      },
+      "margin-inline-end": {
+        "$value": "0px",
+        "$type": "dimension"
+      },
+      "margin-block-end": {
+        "$value": "0px",
+        "$type": "dimension"
+      },
       "caption": {
         "margin-block-start": {
           "$value": "{spacer.2}"
+        },
+        "line-height": {
+          "$value": "{theme.font.line-height.heading}"
+        },
+        "letter-spacing": {
+          "$value": "{theme.font.letter-spacing.md}"
+        },
+        "font-weight": {
+          "$value": "{theme.font.weight.bold}"
         }
       }
     },
