@@ -5,7 +5,7 @@ const meta: Meta = {
   component: NoteBox,
   argTypes: {
     children: { control: 'text' },
-    bordered: { control: 'boolean', defaultValue: true },
+    bordered: { control: 'boolean' },
     heading: { control: 'text' },
     headingLevel: { control: 'text' },
   },
@@ -32,5 +32,13 @@ export const Default = {
     children:
       "The Inflation Reduction Act keeps these savings and lower costs through 2025. If you qualify for savings, you'll find out the lower costs when you shop for plans.",
     bordered: true,
+  },
+};
+
+export const WithoutBorder = {
+  ...NoteBoxTemplate,
+  args: {
+    ...Default.args,
+    bordered: false,
   },
 };

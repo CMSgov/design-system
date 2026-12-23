@@ -1407,6 +1407,56 @@
         }
       }
     },
+    "note-box": {
+      "border-radius": {
+        "$value": "{radius.default}"
+      },
+      "border-color--bordered": {
+        "$value": "{theme.color.border-dark}"
+      },
+      "heading": {
+        "letter-spacing": {
+          "$value": "0px",
+          "$type": "dimension"
+        },
+        "margin-bottom": {
+          "$value": "{spacer.half}"
+        }
+      }
+    },
+    "note-box-quotation": {
+      "margin-block-start": {
+        "$value": "{spacer.2}"
+      },
+      "margin-inline-start": {
+        "$value": "{spacer.2}"
+      },
+      "margin-inline-end": {
+        "$value": "{spacer.2}"
+      },
+      "margin-block-end": {
+        "$value": "{spacer.2}"
+      },
+      "icon-size": {
+        "$value": "1.5em",
+        "$type": "dimension"
+      },
+      "caption": {
+        "margin-block-start": {
+          "$value": "{spacer.half}"
+        },
+        "line-height": {
+          "$value": "{theme.font.line-height.base}"
+        },
+        "letter-spacing": {
+          "$value": "0px",
+          "$type": "dimension"
+        },
+        "font-weight": {
+          "$value": "{theme.font.weight.bold}"
+        }
+      }
+    },
     "pagination": {
       "link": {
         "color": {

@@ -2,7 +2,7 @@
   [
     "bordered",
     "Applies a border to the box content.\nboolean",
-    ""
+    "-"
   ],
   [
     "children*",
