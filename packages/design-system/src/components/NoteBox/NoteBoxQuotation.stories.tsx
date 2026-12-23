@@ -46,3 +46,22 @@ export const WithAuthor = {
     children: 'Let us dare to read, think, speak and write.',
   },
 };
+
+export const Bordered: Story = {
+  render: ({ ...args }) => {
+    return (
+      <NoteBox bordered heading={<QuotationMarkIcon />}>
+        <NoteBoxQuotation {...args}>{args.children}</NoteBoxQuotation>
+      </NoteBox>
+    );
+  },
+  args: Default.args,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The border comes from the wrapping `NoteBox`: pass `bordered` to `NoteBox`, not to `NoteBoxQuotation`. That is why this story has no `bordered` control.',
+      },
+    },
+  },
+};
