@@ -63,6 +63,7 @@ describe('NoteBox', () => {
     });
     const authorElement = screen.getByText(/Test Author/);
     expect(authorElement).toBeInTheDocument();
+    expect(authorElement).toHaveTextContent('\u2014 Test Author');
   });
 
   it('renders a quote with only citation', () => {
@@ -74,6 +75,7 @@ describe('NoteBox', () => {
     });
     const citationElement = screen.getByText(/Test Citation/);
     expect(citationElement).toBeInTheDocument();
+    expect(citationElement).toHaveTextContent('\u2014 Test Citation');
   });
 
   it('renders children properly', () => {

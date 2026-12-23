@@ -47,8 +47,7 @@ const NoteBoxQuotation: FunctionComponent<NoteBoxQuotationProps> = (
     if (author) {
       return (
         <>
-          {`\u2014`}
-          {author}
+          {`\u2014`} {author}
         </>
       );
     }
