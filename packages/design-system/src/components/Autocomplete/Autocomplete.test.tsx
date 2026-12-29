@@ -297,6 +297,26 @@ describe('Autocomplete', () => {
     expectMenuToBeOpen();
   });
 
+  it('keeps the next control accessible while the menu is open', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        {makeAutocomplete({ clearSearchButton: false })}
+        <div>
+          <button type="button">Continue</button>
+        </div>
+      </>
+    );
+
+    await open({ user });
+    expectMenuToBeOpen();
+    const nextButton = screen.getByRole('button', { name: 'Continue' });
+
+    await user.tab();
+    expect(nextButton).toHaveFocus();
+    expectMenuToBeClosed();
+  });
+
   it('opens the menu when focusing on an input that has text in it', async () => {
     renderAutocomplete({
       children: <TextField label="autocomplete" name="autocomplete_field" value="abc" />,
