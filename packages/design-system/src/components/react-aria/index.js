@@ -6881,10 +6881,8 @@ function $c350ade66beef0af$export$8c18d1b4f7232bbf(props, state) {
     }
     lastSelectedKey.current = state.selectedKey;
   });
-  useEffect(() => {
-    if (state.isOpen)
-      return $5e3802645cc19319$export$1c3ebcada18427bf([inputRef.current, popoverRef.current]);
-  }, [state.isOpen, inputRef, popoverRef]);
+  // CMS Autocomplete renders its listbox inline. Omit React Aria's ariaHideOutside
+  // effect so controls in the tab order stay accessible while the list is open.
   return {
     labelProps: labelProps,
     buttonProps: {
